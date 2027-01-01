@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- SPDX-License-Identifier: LGPL-3.0-only -->
 <odoo>
     <menuitem id="menu_financial_reports_root" name="Financial Reports" parent="account.menu_finance" sequence="90" />
     <menuitem id="menu_financial_reports_statements" name="Financial Statements" parent="menu_financial_reports_root" sequence="5" />

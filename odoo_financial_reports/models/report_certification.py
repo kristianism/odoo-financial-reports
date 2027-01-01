@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Certification records: a stored, reproducible hash of the figures as issued."""
 
 import hashlib

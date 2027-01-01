@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Provision for doubtful accounts worksheet: aging buckets times a versioned rate table with auditable overrides.
 
 The worksheet reads the aging buckets of receivables at the report date, applies the rate table version

@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Loan and interest register: principal, rate, repayment schedule and interest accrual.
 
 Built on the shared register base. The schedule spreads the principal over monthly periods, accrues interest

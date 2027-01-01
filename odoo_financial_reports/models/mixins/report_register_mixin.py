@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Schedule register base: company, source document link, GL tie account, period and as-of date."""
 
 from odoo import fields, models

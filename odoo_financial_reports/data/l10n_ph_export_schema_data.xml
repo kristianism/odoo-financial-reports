@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- SPDX-License-Identifier: LGPL-3.0-only -->
 <odoo>
     <record id="l10n_ph_export_schema_qap_v1" model="l10n_ph.export.schema">
         <field name="name">QAP DAT schema 1.0</field>

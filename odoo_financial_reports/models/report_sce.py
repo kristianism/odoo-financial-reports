@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Statement of Changes in Equity from posted equity movements and the net income line.
 
 Equity is presented in four classes mapped by the company's account-group equity classification:

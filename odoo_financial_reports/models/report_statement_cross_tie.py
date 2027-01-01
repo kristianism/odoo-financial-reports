@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Statement cross-tie suite.
 
 Proves the four statements agree with each other, not only with the ledger:

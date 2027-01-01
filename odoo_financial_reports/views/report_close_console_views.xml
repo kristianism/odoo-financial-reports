@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- SPDX-License-Identifier: LGPL-3.0-only -->
 <odoo>
     <record id="view_report_close_console_form" model="ir.ui.view">
         <field name="name">report.close.console.form</field>

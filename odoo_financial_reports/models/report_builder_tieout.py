@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Tie-out guard engine and blocking export gate for custom report definitions."""
 
 from datetime import date

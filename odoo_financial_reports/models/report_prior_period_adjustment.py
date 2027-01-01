@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Prior-period adjustment register and closed-years register.
 
 The prior-period adjustment register links posted entries that correct an earlier period; its total equals

@@ -10,7 +10,7 @@ its manifest and its documentation.
 
 ## Decision
 
-The module is licensed under LGPL-3, the same license as Odoo Community core.
+The module is licensed under LGPL-3.0-only (SPDX `LGPL-3.0-only`; Odoo manifest key `LGPL-3`), the same license as Odoo Community core. `LICENSE` holds the verbatim LGPL-3.0 text.
 
 ## Alternatives
 

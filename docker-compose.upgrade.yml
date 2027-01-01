@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 # Disposable upgrade-test stack. No production database, no production credentials.
 # Run through scripts/upgrade-test.sh, which tears the stack and its volume down.
 name: ofr-upgrade

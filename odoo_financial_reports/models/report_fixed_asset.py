@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Fixed asset roll-forward: class-level movement schedule and ledger assertions over the OCA asset module.
 
 The wizard reads the installed OCA asset records (account.asset, account.asset.line) for the company and

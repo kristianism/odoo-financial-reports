@@ -67,5 +67,6 @@ Credits
 
 * Maintained by the repository maintainers.
 
-This module is open source under LGPL-3, the same as Odoo Community core. It is not published on
-the Odoo Apps Store.
+This module is open source under LGPL-3.0-only (SPDX ``LGPL-3.0-only``), the same license as Odoo
+Community core. Its source files carry SPDX headers and ``__manifest__.py`` uses Odoo's ``LGPL-3``
+manifest key. It is not published on the Odoo Apps Store.

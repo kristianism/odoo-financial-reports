@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """PH withholding tax schedule by ATC feeding both 0619-E (monthly) and 1601-EQ (quarterly)."""
 
 import json

@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Report definition columns: as-of or movement dates, relative to the company fiscal-year anchor."""
 
 import calendar

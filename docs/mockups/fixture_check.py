@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 """Check that the mockup fixture is internally consistent and present in the HTML."""
 
 import re

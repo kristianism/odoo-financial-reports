@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """PH BIR Form 2550Q quarterly VAT return worksheet, PDF and ledger/SLSP ties."""
 
 import base64

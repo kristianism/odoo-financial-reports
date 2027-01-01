@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 # Remove redundant OCA report wrappers and the duplicate fixed-asset shortcut.
 def migrate(cr, version):
     if not version:

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 .PHONY: check lint test-odoo
 
 # Declared gate: verify-gate.sh runs this target when a Makefile exposes `check:`.

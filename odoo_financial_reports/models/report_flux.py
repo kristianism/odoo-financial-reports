@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Flux review sheet: every account movement above the entity threshold needs a named cause before sign-off.
 
 The threshold is a per-company parameter (res.company.flux_review_threshold), never a code constant. The

@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Shared options contract for every financial report.
 
 One option object carries the company, the date scope, the comparative dates, the posted/draft state and

@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Bank reconciliation status, residual items and the subledger tie-out panel.
 
 For each bank journal the panel compares the GL balance of the journal liquidity account with the

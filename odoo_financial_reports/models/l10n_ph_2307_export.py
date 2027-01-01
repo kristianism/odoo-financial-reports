@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """BIR Form 2307 PDF and XLSX from one withholding dataset, extending the Community l10n_ph wizard."""
 
 import base64

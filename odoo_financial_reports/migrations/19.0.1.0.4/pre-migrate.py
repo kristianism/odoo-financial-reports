@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 def migrate(cr, version):
     if not version:
         return

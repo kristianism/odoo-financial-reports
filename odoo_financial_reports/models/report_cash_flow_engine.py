@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Counterparty-classified cash flow engine.
 
 Every liquidity (cash) journal line is allocated across the counterpart lines of its entry by counterpart

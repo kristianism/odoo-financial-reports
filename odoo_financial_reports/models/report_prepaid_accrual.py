@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Row-per-item schedule registers: shared base plus the prepaid and accrued expense register.
 
 The register base carries the company, the source document link, the schedule lines and the tie to a GL

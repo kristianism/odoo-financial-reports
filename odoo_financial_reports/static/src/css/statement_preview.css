@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: LGPL-3.0-only */
 /* Paper statement preview shared by the main financial reports. */
 .ofr-statement-shell { width: 100%; overflow-x: auto; padding: 4px 0 18px; }
 .ofr-sheet {

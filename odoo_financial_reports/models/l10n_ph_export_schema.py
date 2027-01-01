@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Declarative PH filing export layout and generic fixed-width/delimited renderer with round-trip check."""
 
 from odoo import api, fields, models

@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Row visibility rules, half-centavo zero threshold and whole-peso presentation."""
 
 from decimal import ROUND_HALF_UP, Decimal

@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """PH period control (carry-forward inputs and prior version) and prior-version comparison."""
 
 import json

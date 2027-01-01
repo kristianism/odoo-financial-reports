@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Close console: one screen per period with checklist state, failing assertions, report links and sign-off.
 
 The console is read-only with respect to accounting data: refreshing it searches the close checklist,

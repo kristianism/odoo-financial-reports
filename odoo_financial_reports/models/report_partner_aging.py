@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Partner aging wizard: buckets with a separate missing-maturity bucket and a GL tie per control account."""
 
 from decimal import Decimal

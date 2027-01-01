@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 {
     "name": "Financial Reports",
     "version": "19.0.1.0.5",

@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """GRNI, missing-document register and the cut-off exception list.
 
 The wizard lists purchase order lines with received quantity above invoiced quantity (goods received not

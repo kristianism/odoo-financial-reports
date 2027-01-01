@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Statement wizard: runs a native statement definition over the shared balance service.
 
 Columns: month to date, year to date, prior-year month to date and prior-year year to date. The year start

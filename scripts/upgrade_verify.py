@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 # Verify register data after the module upgrade: no loss, no duplication (run inside the disposable upgrade stack).
 # ruff: noqa: F821 - env is injected by odoo shell
 def one(model, domain):

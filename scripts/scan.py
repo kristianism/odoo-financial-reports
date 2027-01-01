@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: LGPL-3.0-only
 """Repository scan for the milestone bug/regression gate.
 
 Checks Python sources for: SQL built by string formatting instead of bound parameters, print() calls outside

@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """One-click statements pack: PDF and XLSX with statements, comparatives, SCE and a certificate cover.
 
 One action runs the income statement, balance sheet and statement of changes in equity, keeps only the
