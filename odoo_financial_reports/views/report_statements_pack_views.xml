@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_report_statements_pack_form" model="ir.ui.view">
+        <field name="name">report.statements.pack.form</field>
+        <field name="model">report.statements.pack</field>
+        <field name="arch" type="xml">
+            <form string="Statements Pack">
+                <header>
+                    <button name="action_generate" type="object" string="Generate pack" class="btn-primary" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="posted_only" />
+                            <field name="rounding" />
+                        </group>
+                        <group>
+                            <field name="status" readonly="1" />
+                            <field name="withheld_statements" readonly="1" />
+                            <field name="failed_assertion_count" readonly="1" />
+                            <field name="pdf_filename" readonly="1" />
+                            <field name="xlsx_filename" readonly="1" />
+                            <field name="pack_hash" readonly="1" />
+                            <field name="pdf_attachment_id" invisible="1" />
+                            <field name="xlsx_attachment_id" invisible="1" />
+                        </group>
+                    </group>
+                    <group string="Certificate cover">
+                        <field name="certificate_cover" readonly="1" colspan="2" />
+                    </group>
+                    <notebook>
+                        <page string="Figures" name="figures">
+                            <field name="statement_line_ids" readonly="1">
+                                <list>
+                                    <field name="statement" />
+                                    <field name="code" />
+                                    <field name="label" />
+                                    <field name="amount_current" />
+                                    <field name="amount_prior" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Assertions" name="assertions">
+                            <field name="assertion_line_ids" readonly="1">
+                                <list>
+                                    <field name="statement" />
+                                    <field name="name" />
+                                    <field name="tie_target" />
+                                    <field name="expected" />
+                                    <field name="actual" />
+                                    <field name="difference" />
+                                    <field name="state" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_statements_pack" model="ir.actions.act_window">
+        <field name="name">Statements Pack</field>
+        <field name="res_model">report.statements.pack</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>

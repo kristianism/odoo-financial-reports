@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_report_trial_balance_form" model="ir.ui.view">
+        <field name="name">report.trial.balance.form</field>
+        <field name="model">report.trial.balance</field>
+        <field name="arch" type="xml">
+            <form string="Trial Balance">
+                <header>
+                    <button name="action_generate" type="object" string="Generate" class="btn-primary" />
+                    <button name="action_certify" type="object" string="Certify" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="date_from" />
+                            <field name="date_to" />
+                        </group>
+                        <group>
+                            <field name="comparative_date_from" />
+                            <field name="comparative_date_to" />
+                            <field name="posted_only" />
+                            <field name="rounding" />
+                            <field name="draft_count" readonly="1" />
+                            <field name="draft_amount" readonly="1" />
+                        </group>
+                    </group>
+                    <group string="Totals">
+                        <group>
+                            <field name="total_movement_debit" />
+                            <field name="total_movement_credit" />
+                        </group>
+                        <group>
+                            <field name="total_closing_debit" />
+                            <field name="total_closing_credit" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines" name="lines">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="code" />
+                                    <field name="name" />
+                                    <field name="mode" />
+                                    <field name="opening" />
+                                    <field name="movement_debit" />
+                                    <field name="movement_credit" />
+                                    <field name="closing" />
+                                    <field name="prior_closing" />
+                                    <field name="change" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Assertions" name="assertions">
+                            <field name="assertion_ids" readonly="1">
+                                <list
+                                    decoration-danger="state == 'fail'"
+                                    decoration-success="state == 'pass'"
+                                >
+                                    <field name="name" />
+                                    <field name="tie_target" />
+                                    <field name="expected" />
+                                    <field name="actual" />
+                                    <field name="difference" />
+                                    <field name="state" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_trial_balance" model="ir.actions.act_window">
+        <field name="name">Trial Balance</field>
+        <field name="res_model">report.trial.balance</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>

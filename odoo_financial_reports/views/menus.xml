@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <menuitem id="menu_financial_reports_root" name="Financial Reports" parent="account.menu_finance" sequence="90" />
+    <menuitem id="menu_financial_reports_statements" name="Financial Statements" parent="menu_financial_reports_root" sequence="5" />
+    <menuitem id="menu_report_income_statement" name="Statement of Comprehensive Income" parent="menu_financial_reports_statements" action="action_report_income_statement" sequence="10" />
+    <menuitem id="menu_report_balance_sheet" name="Statement of Financial Position" parent="menu_financial_reports_statements" action="action_report_balance_sheet" sequence="20" />
+    <menuitem id="menu_report_cash_flow" name="Statement of Cash Flows" parent="menu_financial_reports_statements" action="action_report_cash_flow" sequence="30" />
+    <menuitem id="menu_report_sce" name="Statement of Changes in Equity" parent="menu_financial_reports_statements" action="action_report_sce" sequence="40" />
+    <menuitem id="menu_report_statements_pack" name="Statements Pack" parent="menu_financial_reports_statements" action="action_report_statements_pack" sequence="50" />
+    <menuitem id="menu_financial_reports_close" name="Close and Review" parent="menu_financial_reports_root" sequence="10" />
+    <menuitem id="menu_report_close_console" name="Close Console" parent="menu_financial_reports_close" action="action_report_close_console" sequence="10" />
+    <menuitem id="menu_report_close_checklist" name="Close Checklists" parent="menu_financial_reports_close" action="action_report_close_checklist" sequence="20" />
+    <menuitem id="menu_report_close_certificate" name="Close Certificates" parent="menu_financial_reports_close" action="action_report_close_certificate" sequence="30" />
+    <menuitem id="menu_report_flux_sheet" name="Flux Review Sheet" parent="menu_financial_reports_close" action="action_report_flux_sheet" sequence="40" />
+    <menuitem id="menu_report_certification" name="Certifications" parent="menu_financial_reports_close" action="action_report_certification" sequence="50" />
+    <menuitem id="menu_report_assertion" name="Assertions" parent="menu_financial_reports_close" action="action_report_assertion" sequence="60" />
+    <menuitem id="menu_financial_reports_accounting" name="Accounting Reports" parent="menu_financial_reports_root" sequence="20" />
+    <menuitem id="menu_report_trial_balance" name="Trial Balance" parent="menu_financial_reports_accounting" action="action_report_trial_balance" sequence="10" />
+    <menuitem id="menu_report_partner_aging" name="Partner Aging" parent="menu_financial_reports_accounting" action="action_report_partner_aging" sequence="20" />
+    <menuitem id="menu_report_open_items" name="Open Items" parent="menu_financial_reports_accounting" action="action_report_open_items" sequence="30" />
+    <menuitem id="menu_report_reconciliation_panel" name="Bank and Subledger Tie-Out" parent="menu_financial_reports_accounting" action="action_report_reconciliation_panel" sequence="40" />
+    <menuitem id="menu_report_inventory_cogs" name="Inventory and COGS Reconciliation" parent="menu_financial_reports_accounting" action="action_report_inventory_cogs" sequence="50" />
+    <menuitem id="menu_report_cutoff_wizard" name="GRNI and Cut-Off Exceptions" parent="menu_financial_reports_accounting" action="action_report_cutoff_wizard" sequence="60" />
+    <menuitem id="menu_report_fixed_asset_rollforward" name="Fixed Asset Roll-Forward" parent="menu_financial_reports_accounting" action="action_report_fixed_asset_rollforward" sequence="70" />
+    <menuitem id="menu_report_prepaid_accrual" name="Prepaid and Accrual" parent="menu_financial_reports_accounting" action="action_report_prepaid_accrual" sequence="80" />
+    <menuitem id="menu_report_deferred_revenue" name="Deferred Revenue" parent="menu_financial_reports_accounting" action="action_report_deferred_revenue" sequence="90" />
+    <menuitem id="menu_report_loan" name="Loans" parent="menu_financial_reports_accounting" action="action_report_loan" sequence="100" />
+    <menuitem id="menu_report_allowance_worksheet" name="Doubtful Accounts Worksheet" parent="menu_financial_reports_accounting" action="action_report_allowance_worksheet" sequence="110" />
+    <menuitem id="menu_report_book_tax_wizard" name="Book-to-Tax Reconciliation" parent="menu_financial_reports_accounting" action="action_report_book_tax_wizard" sequence="120" />
+    <menuitem id="menu_report_vat_wizard" name="VAT and Withholding" parent="menu_financial_reports_accounting" action="action_report_vat_wizard" sequence="130" />
+    <menuitem id="menu_report_document_book_wizard" name="Sales and Purchase Books" parent="menu_financial_reports_accounting" action="action_report_document_book_wizard" sequence="140" />
+    <menuitem id="menu_report_nolco_register" name="NOLCO Register" parent="menu_financial_reports_accounting" action="action_report_nolco_register" sequence="150" />
+    <menuitem id="menu_financial_reports_ph" name="PH Statutory Filings" parent="menu_financial_reports_root" sequence="30" />
+    <menuitem id="menu_l10n_ph_taxpayer_profile" name="Taxpayer Profile" parent="menu_financial_reports_ph" action="action_l10n_ph_taxpayer_profile" sequence="10" />
+    <menuitem id="menu_l10n_ph_export_vat2550q" name="BIR Form 2550Q" parent="menu_financial_reports_ph" action="action_l10n_ph_export_vat2550q" sequence="20" />
+    <menuitem id="menu_l10n_ph_export_wht_schedule" name="Withholding Schedule (0619-E / 1601-EQ)" parent="menu_financial_reports_ph" action="action_l10n_ph_export_wht_schedule" sequence="30" />
+    <menuitem id="menu_l10n_ph_export_alphalist1604e" name="1604-E Annual Alphalist" parent="menu_financial_reports_ph" action="action_l10n_ph_export_alphalist1604e" sequence="40" />
+    <menuitem id="menu_l10n_ph_export_exceptions" name="PH Export Exceptions" parent="menu_financial_reports_ph" action="action_l10n_ph_export_exception" sequence="50" />
+    <menuitem id="menu_l10n_ph_export_run" name="PH Export Runs" parent="menu_financial_reports_ph" action="action_l10n_ph_export_run" sequence="60" />
+    <menuitem id="menu_l10n_ph_period_lock" name="PH Period Locks" parent="menu_financial_reports_ph" action="action_l10n_ph_period_lock" sequence="70" />
+    <menuitem id="menu_financial_reports_config" name="Configuration and Registers" parent="menu_financial_reports_root" sequence="40" />
+    <menuitem id="menu_report_cash_flow_config" name="Cash Flow Configuration" parent="menu_financial_reports_config" action="action_report_cash_flow_config" sequence="10" />
+    <menuitem id="menu_report_allowance_rate_table" name="Allowance Rate Tables" parent="menu_financial_reports_config" action="action_report_allowance_rate_table" sequence="20" />
+    <menuitem id="menu_report_closed_year" name="Closed Years" parent="menu_financial_reports_config" action="action_report_closed_year" sequence="30" />
+    <menuitem id="menu_report_prior_period_adjustment" name="Prior-Period Adjustments" parent="menu_financial_reports_config" action="action_report_prior_period_adjustment" sequence="40" />
+    <menuitem id="menu_l10n_ph_slsp_purchase_config" name="SLSP Purchases Config" parent="menu_financial_reports_config" action="action_l10n_ph_slsp_purchase_config" sequence="50" />
+    <menuitem id="menu_l10n_ph_export_schema" name="Export Schemas" parent="menu_financial_reports_config" action="action_l10n_ph_export_schema" sequence="60" />
+    <menuitem id="menu_report_definition" name="Report Definitions" parent="menu_financial_reports_config" action="action_report_definition" sequence="70" />
+</odoo>

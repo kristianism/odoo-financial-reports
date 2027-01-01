@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_report_cutoff_wizard_form" model="ir.ui.view">
+        <field name="name">report.cutoff.wizard.form</field>
+        <field name="model">report.cutoff.wizard</field>
+        <field name="arch" type="xml">
+            <form string="GRNI and Cut-Off Exceptions">
+                <header>
+                    <button name="action_generate" type="object" string="Generate" class="btn-primary" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="posted_only" />
+                            <field name="rounding" />
+                        </group>
+                        <group string="GRNI tie">
+                            <field name="interim_account_id" />
+                            <field name="grni_total" readonly="1" />
+                            <field name="interim_gl_balance" readonly="1" />
+                            <field name="tie_difference" readonly="1" />
+                            <field name="tie_state" readonly="1" />
+                            <field name="accrual_entry_name" readonly="1" />
+                            <field name="accrual_entry_id" invisible="1" />
+                        </group>
+                    </group>
+                    <group>
+                        <field name="exception_count" readonly="1" />
+                        <field name="open_exception_count" readonly="1" />
+                    </group>
+                    <notebook>
+                        <page string="GRNI listing" name="grni">
+                            <field name="grni_line_ids" readonly="1">
+                                <list>
+                                    <field name="order_name" />
+                                    <field name="partner_name" />
+                                    <field name="product_name" />
+                                    <field name="received_qty" />
+                                    <field name="invoiced_qty" />
+                                    <field name="uninvoiced_qty" />
+                                    <field name="price_unit" />
+                                    <field name="amount" />
+                                    <field name="receipt_date" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Missing documents" name="missing">
+                            <field name="missing_line_ids" readonly="1">
+                                <list>
+                                    <field name="order_name" />
+                                    <field name="partner_name" />
+                                    <field name="product_name" />
+                                    <field name="received_qty" />
+                                    <field name="invoiced_qty" />
+                                    <field name="uninvoiced_qty" />
+                                    <field name="receipt_date" />
+                                    <field name="age_days" />
+                                    <field name="amount" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Cut-off exceptions" name="exceptions">
+                            <field name="exception_line_ids">
+                                <list editable="bottom">
+                                    <field name="bill_name" />
+                                    <field name="partner_name" />
+                                    <field name="order_name" />
+                                    <field name="invoice_date" />
+                                    <field name="posting_date" />
+                                    <field name="delivery_date" />
+                                    <field name="reason" />
+                                    <field name="amount" />
+                                    <field name="state" />
+                                    <field name="explanation" />
+                                    <field name="reclassification_account_id" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_cutoff_wizard" model="ir.actions.act_window">
+        <field name="name">GRNI and Cut-Off Exceptions</field>
+        <field name="res_model">report.cutoff.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>

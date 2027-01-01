@@ -1,0 +1,76 @@
+/* Paper statement preview shared by the main financial reports. */
+.ofr-statement-shell { width: 100%; overflow-x: auto; padding: 4px 0 18px; }
+.ofr-sheet {
+  box-sizing: border-box; max-width: 1060px; margin: 0 auto; padding: 38px 42px 32px;
+  background: #ffffff; color: #1c1b18; border: 1px solid #d8d2c4;
+  box-shadow: 0 2px 8px rgba(28, 27, 24, 0.08);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.42;
+}
+.ofr-sheet * { box-sizing: border-box; }
+.ofr-masthead { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; padding-bottom: 16px; border-bottom: 2px solid #1c1b18; }
+.ofr-company { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #655f52; margin: 0 0 4px; }
+.ofr-title { font-size: 28px; line-height: 1.12; font-weight: 650; margin: 0; letter-spacing: -0.02em; }
+.ofr-period { margin: 6px 0 0; font-size: 13px; color: #514c42; }
+.ofr-basis { text-align: right; font-size: 12px; color: #655f52; max-width: 320px; }
+.ofr-basis strong { display: block; color: #1c1b18; font-size: 12px; margin-bottom: 3px; }
+.ofr-status { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0 4px; font-size: 12px; color: #514c42; }
+.ofr-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #b8cdbb; background: #eef5ee; color: #24552c; padding: 3px 9px; font-weight: 600; }
+.ofr-chip.is-fail { border-color: #d6b1a8; background: #fbeeea; color: #8a2d1b; }
+.ofr-chip.is-idle { border-color: #cfc7b8; background: #f7f4ed; color: #5c5548; }
+.ofr-table { margin-top: 18px; min-width: 720px; }
+.ofr-row { display: grid; grid-template-columns: minmax(240px, 1fr) repeat(var(--ofr-cols, 2), minmax(96px, 132px)); align-items: baseline; column-gap: 14px; }
+.ofr-row > .ofr-label { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding: 6px 0; }
+.ofr-code { flex: 0 0 auto; font: 10px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #7a6f5c; background: #f4f0e7; border: 1px solid #e2dac9; padding: 2px 4px; }
+.ofr-name { min-width: 0; }
+.ofr-amount { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 13px; color: #28251f; }
+.ofr-head { border-bottom: 1px solid #1c1b18; padding: 10px 0 6px; }
+.ofr-head .ofr-label { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #655f52; padding: 0; }
+.ofr-head .ofr-amount { font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: #655f52; font-weight: 600; }
+.ofr-line { border-bottom: 1px solid #ece7dc; }
+.ofr-line:last-child { border-bottom: 0; }
+.ofr-line > summary { list-style: none; cursor: pointer; }
+.ofr-line > summary::-webkit-details-marker { display: none; }
+.ofr-line > summary:focus-visible { outline: 2px solid #71639e; outline-offset: -2px; }
+.ofr-caret { display: inline-block; width: 7px; height: 7px; border-right: 1.5px solid #71639e; border-bottom: 1.5px solid #71639e; transform: rotate(-45deg); margin-right: 2px; transition: transform 120ms ease-out; flex: 0 0 auto; }
+.ofr-line[open] > summary .ofr-caret { transform: rotate(45deg); }
+.ofr-line > summary:hover { background: #fbf8f1; }
+.ofr-line.is-subtotal { border-top: 1px solid #b9b09d; background: #fcfaf5; }
+.ofr-line.is-subtotal .ofr-name, .ofr-line.is-subtotal .ofr-amount { font-weight: 650; }
+.ofr-line.is-total { border-top: 2px solid #1c1b18; border-bottom: 2px solid #1c1b18; background: #f8f4ea; }
+.ofr-line.is-total .ofr-name, .ofr-line.is-total .ofr-amount { font-weight: 700; }
+.ofr-section { margin-top: 16px; padding: 8px 0 4px; border-bottom: 1px solid #1c1b18; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; font-weight: 700; color: #3b372e; }
+.ofr-accounts { margin: 2px 0 8px 16px; padding: 6px 0 8px 16px; border-left: 1px solid #d8d2c4; background: #fcfaf6; }
+.ofr-accounts-title { font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #7a6f5c; padding: 4px 8px 5px; }
+.ofr-account-row { display: grid; grid-template-columns: minmax(200px, 1fr) repeat(var(--ofr-cols, 2), minmax(96px, 132px)); column-gap: 14px; padding: 3px 8px; font-size: 12px; color: #514c42; }
+.ofr-account-row .ofr-amount { font-size: 12px; color: #514c42; }
+.ofr-account-code { font: 11px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: #7a6f5c; margin-right: 6px; }
+.ofr-footnote { margin-top: 22px; padding-top: 10px; border-top: 1px solid #d8d2c4; font-size: 11px; color: #655f52; display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.ofr-empty { padding: 34px 0 18px; text-align: left; color: #514c42; }
+.ofr-empty strong { display: block; color: #1c1b18; font-size: 16px; margin-bottom: 4px; }
+.ofr-page-break { margin-top: 28px; padding-top: 12px; border-top: 1px solid #1c1b18; font-size: 18px; font-weight: 650; }
+@media (max-width: 720px) {
+  .ofr-sheet { padding: 22px 18px 20px; }
+  .ofr-masthead { display: block; }
+  .ofr-basis { text-align: left; margin-top: 10px; max-width: none; }
+  .ofr-title { font-size: 23px; }
+}
+@media print {
+  .ofr-sheet { border: 0; box-shadow: none; max-width: none; padding: 0; }
+  .ofr-line > summary .ofr-caret { display: none; }
+}
+
+/* Keep the statement form full width so Odoo's page scrollbar sits at the viewport edge. */
+.o_form_view.ofr-statement-form .o_form_sheet_bg,
+.o_form_view.ofr-statement-form .o_form_sheet,
+.o_form_view.ofr-statement-form .o_notebook,
+.o_form_view.ofr-statement-form .o_notebook .tab-content,
+.o_form_view.ofr-statement-form .o_notebook .tab-pane,
+.o_form_view.ofr-statement-form .o_group {
+  width: 100%;
+  max-width: none !important;
+}
+.o_form_view.ofr-statement-form .o_form_sheet { margin-left: 0; margin-right: 0; }
+.o_form_view.ofr-statement-form .o_notebook .o_field_one2many { width: 100%; }
+
+.ofr-group-title { margin: 20px 0 8px; padding-top: 12px; border-top: 1px solid #e5dfd2; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #514c42; }

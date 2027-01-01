@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_report_partner_aging_form" model="ir.ui.view">
+        <field name="name">report.partner.aging.form</field>
+        <field name="model">report.partner.aging</field>
+        <field name="arch" type="xml">
+            <form string="Partner Aging">
+                <header>
+                    <button name="action_generate" type="object" string="Generate" class="btn-primary" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="account_type" />
+                            <field name="date_from" />
+                            <field name="date_to" />
+                        </group>
+                        <group>
+                            <field name="posted_only" />
+                            <field name="rounding" />
+                            <field name="draft_count" readonly="1" />
+                            <field name="draft_amount" readonly="1" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Buckets" name="buckets">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="code" />
+                                    <field name="account_name" />
+                                    <field name="partner_name" />
+                                    <field name="bucket_label" />
+                                    <field name="item_count" />
+                                    <field name="amount" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Assertions" name="assertions">
+                            <field name="assertion_ids" readonly="1">
+                                <list
+                                    decoration-danger="state == 'fail'"
+                                    decoration-success="state == 'pass'"
+                                >
+                                    <field name="name" />
+                                    <field name="tie_target" />
+                                    <field name="expected" />
+                                    <field name="actual" />
+                                    <field name="difference" />
+                                    <field name="state" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_partner_aging" model="ir.actions.act_window">
+        <field name="name">Partner Aging</field>
+        <field name="res_model">report.partner.aging</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+    <record id="view_report_open_items_form" model="ir.ui.view">
+        <field name="name">report.open.items.form</field>
+        <field name="model">report.open.items</field>
+        <field name="arch" type="xml">
+            <form string="Open Items">
+                <header>
+                    <button name="action_generate" type="object" string="Generate" class="btn-primary" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="account_type" />
+                            <field name="date_from" />
+                            <field name="date_to" />
+                        </group>
+                        <group>
+                            <field name="posted_only" />
+                            <field name="rounding" />
+                            <field name="draft_count" readonly="1" />
+                            <field name="draft_amount" readonly="1" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Partners" name="partners">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="code" />
+                                    <field name="account_name" />
+                                    <field name="partner_name" />
+                                    <field name="item_count" />
+                                    <field name="debit_residual" />
+                                    <field name="credit_residual" />
+                                    <field name="net" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Assertions" name="assertions">
+                            <field name="assertion_ids" readonly="1">
+                                <list
+                                    decoration-danger="state == 'fail'"
+                                    decoration-success="state == 'pass'"
+                                >
+                                    <field name="name" />
+                                    <field name="tie_target" />
+                                    <field name="expected" />
+                                    <field name="actual" />
+                                    <field name="difference" />
+                                    <field name="state" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_open_items" model="ir.actions.act_window">
+        <field name="name">Open Items</field>
+        <field name="res_model">report.open.items</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>

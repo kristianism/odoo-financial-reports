@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_l10n_ph_export_vat2550q_form" model="ir.ui.view">
+        <field name="name">l10n_ph.export.vat2550q.form</field>
+        <field name="model">l10n_ph.export.vat2550q</field>
+        <field name="arch" type="xml">
+            <form string="BIR Form 2550Q">
+                <header>
+                    <button name="action_generate_2550q" type="object" string="Generate 2550Q" class="btn-primary" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id" />
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="vat_payable_account_id" />
+                            <field name="carry_forward_input_vat" />
+                        </group>
+                        <group>
+                            <field name="output_vat" readonly="1" />
+                            <field name="input_vat" readonly="1" />
+                            <field name="total_available_input" readonly="1" />
+                            <field name="net_vat_payable" readonly="1" />
+                            <field name="vat_payable_movement" readonly="1" />
+                            <field name="difference" readonly="1" />
+                            <field name="pdf_filename" readonly="1" />
+                            <field name="currency_id" invisible="1" />
+                        </group>
+                    </group>
+                    <field name="tie_summary" readonly="1" />
+                    <field name="line_ids" readonly="1">
+                        <list>
+                            <field name="line_code" />
+                            <field name="label" />
+                            <field name="amount" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_l10n_ph_export_vat2550q" model="ir.actions.act_window">
+        <field name="name">BIR Form 2550Q</field>
+        <field name="res_model">l10n_ph.export.vat2550q</field>
+        <field name="view_mode">form</field>
+    </record>
+</odoo>

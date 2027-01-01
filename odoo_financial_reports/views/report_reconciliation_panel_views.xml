@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_report_reconciliation_panel_form" model="ir.ui.view">
+        <field name="name">report.reconciliation.panel.wizard.form</field>
+        <field name="model">report.reconciliation.panel.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bank and Subledger Tie-Out">
+                <header>
+                    <button name="action_generate" type="object" string="Generate" class="btn-primary" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="posted_only" />
+                            <field name="rounding" />
+                        </group>
+                        <group string="Bank controls">
+                            <field name="suspense_balance" />
+                            <field name="suspense_state" />
+                            <field name="aged_over_30_count" />
+                            <field name="aged_over_30_total" />
+                            <field name="bank_difference" />
+                            <field name="bank_state" />
+                        </group>
+                    </group>
+                    <group string="Subledger tie-out (GL control account vs partner residuals)">
+                        <group>
+                            <field name="receivable_residual_total" />
+                            <field name="receivable_gl_balance" />
+                            <field name="receivable_difference" />
+                            <field name="receivable_state" />
+                        </group>
+                        <group>
+                            <field name="payable_residual_total" />
+                            <field name="payable_gl_balance" />
+                            <field name="payable_difference" />
+                            <field name="payable_state" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Bank journals" name="bank">
+                            <field name="bank_line_ids" readonly="1">
+                                <list>
+                                    <field name="journal_name" />
+                                    <field name="liquidity_account_id" />
+                                    <field name="statement_date" />
+                                    <field name="gl_balance" />
+                                    <field name="statement_balance_end_real" />
+                                    <field name="difference" />
+                                    <field name="tie_state" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Residual items" name="residuals">
+                            <field name="residual_line_ids" readonly="1">
+                                <list>
+                                    <field name="journal_name" />
+                                    <field name="name" />
+                                    <field name="owner_name" />
+                                    <field name="date" />
+                                    <field name="amount" />
+                                    <field name="amount_residual" />
+                                    <field name="age_days" />
+                                    <field name="over_30" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Subledger" name="subledger">
+                            <field name="subledger_line_ids" readonly="1">
+                                <list>
+                                    <field name="side" />
+                                    <field name="partner_name" />
+                                    <field name="residual_amount" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_reconciliation_panel" model="ir.actions.act_window">
+        <field name="name">Bank and Subledger Tie-Out</field>
+        <field name="res_model">report.reconciliation.panel.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>

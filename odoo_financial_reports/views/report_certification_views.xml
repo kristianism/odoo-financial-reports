@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_report_certification_list" model="ir.ui.view">
+        <field name="name">report.certification.list</field>
+        <field name="model">report.certification</field>
+        <field name="arch" type="xml">
+            <list string="Certifications">
+                <field name="name" />
+                <field name="report_type" />
+                <field name="date_from" />
+                <field name="date_to" />
+                <field name="line_count" />
+                <field name="total_debit" />
+                <field name="total_credit" />
+                <field name="content_hash" />
+                <field name="user_id" />
+            </list>
+        </field>
+    </record>
+    <record id="view_report_certification_form" model="ir.ui.view">
+        <field name="name">report.certification.form</field>
+        <field name="model">report.certification</field>
+        <field name="arch" type="xml">
+            <form string="Certification">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="report_type" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="posted_only" />
+                        </group>
+                        <group>
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="total_debit" />
+                            <field name="total_credit" />
+                            <field name="line_count" />
+                            <field name="user_id" readonly="1" />
+                        </group>
+                    </group>
+                    <div class="text-muted">
+                        <span>Content hash: </span>
+                        <field name="content_hash" readonly="1" />
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_certification" model="ir.actions.act_window">
+        <field name="name">Certifications</field>
+        <field name="res_model">report.certification</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="report_definition_statutory_income_statement" model="report.definition">
+        <field name="company_id" ref="base.main_company" />
+        <field name="name">Statement of Comprehensive Income (Statutory)</field>
+        <field name="owner_id" ref="base.user_root" />
+        <field name="visibility">standard</field>
+        <field name="is_statutory" eval="True" />
+        <field name="statement_code">income_statement</field>
+        <field name="file_basename">income_statement</field>
+    </record>
+    <record id="report_definition_statutory_income_statement_row_revenue" model="report.definition.row">
+        <field name="definition_id" ref="report_definition_statutory_income_statement" />
+        <field name="key">revenue</field>
+        <field name="label">Revenue</field>
+        <field name="sequence">10</field>
+        <field name="row_type">data</field>
+        <field name="section">income</field>
+        <field name="display_sign">inverted</field>
+        <field name="account_types">income,income_other</field>
+    </record>
+    <record id="report_definition_statutory_income_statement_row_expenses" model="report.definition.row">
+        <field name="definition_id" ref="report_definition_statutory_income_statement" />
+        <field name="key">expenses</field>
+        <field name="label">Expenses</field>
+        <field name="sequence">20</field>
+        <field name="row_type">data</field>
+        <field name="section">expense</field>
+        <field name="display_sign">normal</field>
+        <field name="account_types">expense,expense_direct_cost,expense_depreciation</field>
+    </record>
+    <record id="report_definition_statutory_income_statement_row_net_income" model="report.definition.row">
+        <field name="definition_id" ref="report_definition_statutory_income_statement" />
+        <field name="key">net_income</field>
+        <field name="label">Net income</field>
+        <field name="sequence">30</field>
+        <field name="row_type">subtotal</field>
+        <field name="section">income</field>
+        <field name="display_sign">inverted</field>
+        <field name="subtotal_keys">revenue,expenses</field>
+    </record>
+    <record id="report_definition_statutory_income_statement_col_current" model="report.definition.column">
+        <field name="definition_id" ref="report_definition_statutory_income_statement" />
+        <field name="key">current</field>
+        <field name="label">Current year</field>
+        <field name="sequence">10</field>
+        <field name="column_type">movement</field>
+        <field name="date_mode">relative</field>
+        <field name="shift_years">0</field>
+    </record>
+    <record id="report_definition_statutory_income_statement_col_prior" model="report.definition.column">
+        <field name="definition_id" ref="report_definition_statutory_income_statement" />
+        <field name="key">prior</field>
+        <field name="label">Prior year</field>
+        <field name="sequence">20</field>
+        <field name="column_type">movement</field>
+        <field name="date_mode">relative</field>
+        <field name="shift_years">-1</field>
+    </record>
+    <record id="report_definition_statutory_balance_sheet" model="report.definition">
+        <field name="company_id" ref="base.main_company" />
+        <field name="name">Statement of Financial Position (Statutory)</field>
+        <field name="owner_id" ref="base.user_root" />
+        <field name="visibility">standard</field>
+        <field name="is_statutory" eval="True" />
+        <field name="statement_code">balance_sheet</field>
+        <field name="file_basename">balance_sheet</field>
+    </record>
+    <record id="report_definition_statutory_balance_sheet_row_assets" model="report.definition.row">
+        <field name="definition_id" ref="report_definition_statutory_balance_sheet" />
+        <field name="key">assets</field>
+        <field name="label">Total assets</field>
+        <field name="sequence">10</field>
+        <field name="row_type">data</field>
+        <field name="section">asset</field>
+        <field name="display_sign">normal</field>
+        <field name="account_types">asset_cash,asset_current,asset_prepayments,asset_receivable,asset_fixed,asset_non_current</field>
+        <field name="articulation_role">assets</field>
+    </record>
+    <record id="report_definition_statutory_balance_sheet_row_liabilities" model="report.definition.row">
+        <field name="definition_id" ref="report_definition_statutory_balance_sheet" />
+        <field name="key">liabilities</field>
+        <field name="label">Total liabilities</field>
+        <field name="sequence">20</field>
+        <field name="row_type">data</field>
+        <field name="section">liability</field>
+        <field name="display_sign">inverted</field>
+        <field name="account_types">liability_current,liability_payable,liability_non_current</field>
+        <field name="articulation_role">liabilities</field>
+    </record>
+    <record id="report_definition_statutory_balance_sheet_row_equity" model="report.definition.row">
+        <field name="definition_id" ref="report_definition_statutory_balance_sheet" />
+        <field name="key">equity</field>
+        <field name="label">Total equity</field>
+        <field name="sequence">30</field>
+        <field name="row_type">data</field>
+        <field name="section">equity</field>
+        <field name="display_sign">inverted</field>
+        <field name="account_types">equity,equity_unaffected</field>
+        <field name="articulation_role">equity</field>
+    </record>
+    <record id="report_definition_statutory_balance_sheet_row_total_liabilities_equity" model="report.definition.row">
+        <field name="definition_id" ref="report_definition_statutory_balance_sheet" />
+        <field name="key">total_liabilities_equity</field>
+        <field name="label">Total liabilities and equity</field>
+        <field name="sequence">40</field>
+        <field name="row_type">subtotal</field>
+        <field name="section">liability</field>
+        <field name="display_sign">inverted</field>
+        <field name="subtotal_keys">liabilities,equity</field>
+    </record>
+    <record id="report_definition_statutory_balance_sheet_col_current" model="report.definition.column">
+        <field name="definition_id" ref="report_definition_statutory_balance_sheet" />
+        <field name="key">current</field>
+        <field name="label">As of current</field>
+        <field name="sequence">10</field>
+        <field name="column_type">as_of</field>
+        <field name="date_mode">relative</field>
+        <field name="shift_years">0</field>
+    </record>
+    <record id="report_definition_statutory_balance_sheet_col_prior" model="report.definition.column">
+        <field name="definition_id" ref="report_definition_statutory_balance_sheet" />
+        <field name="key">prior</field>
+        <field name="label">As of prior year</field>
+        <field name="sequence">20</field>
+        <field name="column_type">as_of</field>
+        <field name="date_mode">relative</field>
+        <field name="shift_years">-1</field>
+    </record>
+</odoo>

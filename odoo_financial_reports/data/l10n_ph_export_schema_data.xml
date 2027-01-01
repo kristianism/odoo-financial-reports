@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="l10n_ph_export_schema_qap_v1" model="l10n_ph.export.schema">
+        <field name="name">QAP DAT schema 1.0</field>
+        <field name="filing_type">qap</field>
+        <field name="version">1.0</field>
+        <field name="effective_date">2026-01-01</field>
+        <field name="delimiter">|</field>
+        <field name="line_terminator">\n</field>
+        <field name="encoding">utf-8</field>
+        <field name="record_prefix">D</field>
+    </record>
+    <record id="l10n_ph_export_schema_qap_v1_line_tin" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_qap_v1" />
+        <field name="sequence">10</field>
+        <field name="field_path">record.tin</field>
+        <field name="label">TIN</field>
+        <field name="max_length">9</field>
+        <field name="required">True</field>
+        <field name="transform">strip</field>
+    </record>
+    <record id="l10n_ph_export_schema_qap_v1_line_branch" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_qap_v1" />
+        <field name="sequence">20</field>
+        <field name="field_path">record.branch</field>
+        <field name="label">Branch</field>
+        <field name="max_length">3</field>
+        <field name="required">True</field>
+        <field name="transform">strip</field>
+    </record>
+    <record id="l10n_ph_export_schema_qap_v1_line_name" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_qap_v1" />
+        <field name="sequence">30</field>
+        <field name="field_path">record.company_name</field>
+        <field name="label">Registered name</field>
+        <field name="max_length">20</field>
+        <field name="required">True</field>
+        <field name="transform">upper</field>
+    </record>
+    <record id="l10n_ph_export_schema_qap_v1_line_atc" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_qap_v1" />
+        <field name="sequence">40</field>
+        <field name="field_path">record.atc</field>
+        <field name="label">ATC</field>
+        <field name="max_length">10</field>
+        <field name="required">True</field>
+        <field name="transform">upper</field>
+    </record>
+    <record id="l10n_ph_export_schema_qap_v1_line_tax" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_qap_v1" />
+        <field name="sequence">50</field>
+        <field name="field_path">record.tax_withheld</field>
+        <field name="label">Tax withheld</field>
+        <field name="max_length">12</field>
+        <field name="padding">0</field>
+        <field name="alignment">right</field>
+        <field name="required">True</field>
+    </record>
+    <record id="l10n_ph_export_schema_sawt_v1" model="l10n_ph.export.schema">
+        <field name="name">SAWT DAT schema 1.0</field>
+        <field name="filing_type">sawt</field>
+        <field name="version">1.0</field>
+        <field name="effective_date">2026-01-01</field>
+        <field name="delimiter">|</field>
+        <field name="line_terminator">\n</field>
+        <field name="encoding">utf-8</field>
+        <field name="record_prefix">D</field>
+    </record>
+    <record id="l10n_ph_export_schema_sawt_v1_line_tin" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_sawt_v1" />
+        <field name="sequence">10</field>
+        <field name="field_path">record.tin</field>
+        <field name="label">TIN</field>
+        <field name="max_length">9</field>
+        <field name="required">True</field>
+        <field name="transform">strip</field>
+    </record>
+    <record id="l10n_ph_export_schema_sawt_v1_line_branch" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_sawt_v1" />
+        <field name="sequence">20</field>
+        <field name="field_path">record.branch</field>
+        <field name="label">Branch</field>
+        <field name="max_length">3</field>
+        <field name="required">True</field>
+        <field name="transform">strip</field>
+    </record>
+    <record id="l10n_ph_export_schema_sawt_v1_line_name" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_sawt_v1" />
+        <field name="sequence">30</field>
+        <field name="field_path">record.company_name</field>
+        <field name="label">Registered name</field>
+        <field name="max_length">20</field>
+        <field name="required">True</field>
+        <field name="transform">upper</field>
+    </record>
+    <record id="l10n_ph_export_schema_sawt_v1_line_atc" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_sawt_v1" />
+        <field name="sequence">40</field>
+        <field name="field_path">record.atc</field>
+        <field name="label">ATC</field>
+        <field name="max_length">10</field>
+        <field name="required">True</field>
+        <field name="transform">upper</field>
+    </record>
+    <record id="l10n_ph_export_schema_sawt_v1_line_income" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_sawt_v1" />
+        <field name="sequence">50</field>
+        <field name="field_path">record.income_payment</field>
+        <field name="label">Income payment</field>
+        <field name="max_length">12</field>
+        <field name="padding">0</field>
+        <field name="alignment">right</field>
+        <field name="required">True</field>
+    </record>
+    <record id="l10n_ph_export_schema_sawt_v1_line_tax" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_sawt_v1" />
+        <field name="sequence">60</field>
+        <field name="field_path">record.tax_withheld</field>
+        <field name="label">Tax withheld</field>
+        <field name="max_length">12</field>
+        <field name="padding">0</field>
+        <field name="alignment">right</field>
+        <field name="required">True</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_sales_v1" model="l10n_ph.export.schema">
+        <field name="name">SLSP sales DAT schema 1.0</field>
+        <field name="filing_type">slsp_sales</field>
+        <field name="version">1.0</field>
+        <field name="effective_date">2026-01-01</field>
+        <field name="delimiter">|</field>
+        <field name="line_terminator">\n</field>
+        <field name="encoding">utf-8</field>
+        <field name="record_prefix">D</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_sales_v1_line_tin" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_slsp_sales_v1" />
+        <field name="sequence">10</field>
+        <field name="field_path">record.tin</field>
+        <field name="label">TIN</field>
+        <field name="max_length">9</field>
+        <field name="required">True</field>
+        <field name="transform">strip</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_sales_v1_line_branch" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_slsp_sales_v1" />
+        <field name="sequence">20</field>
+        <field name="field_path">record.branch</field>
+        <field name="label">Branch</field>
+        <field name="max_length">3</field>
+        <field name="required">True</field>
+        <field name="transform">strip</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_sales_v1_line_name" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_slsp_sales_v1" />
+        <field name="sequence">30</field>
+        <field name="field_path">record.company_name</field>
+        <field name="label">Registered name</field>
+        <field name="max_length">20</field>
+        <field name="required">True</field>
+        <field name="transform">upper</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_sales_v1_line_vatable" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_slsp_sales_v1" />
+        <field name="sequence">40</field>
+        <field name="field_path">record.vatable</field>
+        <field name="label">VATable sales</field>
+        <field name="max_length">12</field>
+        <field name="padding">0</field>
+        <field name="alignment">right</field>
+        <field name="required">True</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_sales_v1_line_zero" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_slsp_sales_v1" />
+        <field name="sequence">50</field>
+        <field name="field_path">record.zero_rated</field>
+        <field name="label">Zero-rated sales</field>
+        <field name="max_length">12</field>
+        <field name="padding">0</field>
+        <field name="alignment">right</field>
+        <field name="required">True</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_sales_v1_line_exempt" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_slsp_sales_v1" />
+        <field name="sequence">60</field>
+        <field name="field_path">record.exempt</field>
+        <field name="label">Exempt sales</field>
+        <field name="max_length">12</field>
+        <field name="padding">0</field>
+        <field name="alignment">right</field>
+        <field name="required">True</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_sales_v1_line_vat" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_slsp_sales_v1" />
+        <field name="sequence">70</field>
+        <field name="field_path">record.vat_amount</field>
+        <field name="label">VAT amount</field>
+        <field name="max_length">12</field>
+        <field name="padding">0</field>
+        <field name="alignment">right</field>
+        <field name="required">True</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_purchases_v1" model="l10n_ph.export.schema">
+        <field name="name">SLSP purchases DAT schema 1.0</field>
+        <field name="filing_type">slsp_purchases</field>
+        <field name="version">1.0</field>
+        <field name="effective_date">2026-01-01</field>
+        <field name="delimiter">|</field>
+        <field name="line_terminator">\n</field>
+        <field name="encoding">utf-8</field>
+        <field name="record_prefix">D</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_purchases_v1_line_tin" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_slsp_purchases_v1" />
+        <field name="sequence">10</field>
+        <field name="field_path">record.tin</field>
+        <field name="label">TIN</field>
+        <field name="max_length">9</field>
+        <field name="alignment">left</field>
+        <field name="required">True</field>
+        <field name="transform">strip</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_purchases_v1_line_branch" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_slsp_purchases_v1" />
+        <field name="sequence">20</field>
+        <field name="field_path">record.branch</field>
+        <field name="label">Branch</field>
+        <field name="max_length">3</field>
+        <field name="alignment">left</field>
+        <field name="required">True</field>
+        <field name="transform">strip</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_purchases_v1_line_name" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_slsp_purchases_v1" />
+        <field name="sequence">30</field>
+        <field name="field_path">record.company_name</field>
+        <field name="label">Registered name</field>
+        <field name="max_length">20</field>
+        <field name="alignment">left</field>
+        <field name="required">True</field>
+        <field name="transform">upper</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_purchases_v1_line_vatable" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_slsp_purchases_v1" />
+        <field name="sequence">40</field>
+        <field name="field_path">record.vatable</field>
+        <field name="label">VATable purchases</field>
+        <field name="max_length">12</field>
+        <field name="padding">0</field>
+        <field name="alignment">right</field>
+        <field name="required">True</field>
+        <field name="transform">none</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_purchases_v1_line_zero" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_slsp_purchases_v1" />
+        <field name="sequence">50</field>
+        <field name="field_path">record.zero_rated</field>
+        <field name="label">Zero-rated purchases</field>
+        <field name="max_length">12</field>
+        <field name="padding">0</field>
+        <field name="alignment">right</field>
+        <field name="required">True</field>
+        <field name="transform">none</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_purchases_v1_line_exempt" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_slsp_purchases_v1" />
+        <field name="sequence">60</field>
+        <field name="field_path">record.exempt</field>
+        <field name="label">Exempt purchases</field>
+        <field name="max_length">12</field>
+        <field name="padding">0</field>
+        <field name="alignment">right</field>
+        <field name="required">True</field>
+        <field name="transform">none</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_purchases_v1_line_vat" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_slsp_purchases_v1" />
+        <field name="sequence">70</field>
+        <field name="field_path">record.vat_amount</field>
+        <field name="label">Input VAT</field>
+        <field name="max_length">12</field>
+        <field name="padding">0</field>
+        <field name="alignment">right</field>
+        <field name="required">True</field>
+        <field name="transform">none</field>
+    </record>
+    <record id="l10n_ph_export_schema_slsp_purchases_v1_line_netting" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_slsp_purchases_v1" />
+        <field name="sequence">80</field>
+        <field name="field_path">record.netting</field>
+        <field name="label">Netting</field>
+        <field name="max_length">12</field>
+        <field name="alignment">left</field>
+        <field name="required">True</field>
+        <field name="transform">upper</field>
+    </record>
+    <record id="l10n_ph_export_schema_alphalist_1604e_v1" model="l10n_ph.export.schema">
+        <field name="name">1604-E alphalist DAT schema 1.0</field>
+        <field name="filing_type">alphalist_1604e</field>
+        <field name="version">1.0</field>
+        <field name="effective_date">2026-01-01</field>
+        <field name="delimiter">|</field>
+        <field name="line_terminator">\n</field>
+        <field name="encoding">utf-8</field>
+        <field name="record_prefix">D</field>
+    </record>
+    <record id="l10n_ph_export_schema_alphalist_1604e_v1_line_tin" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_alphalist_1604e_v1" />
+        <field name="sequence">10</field>
+        <field name="field_path">record.tin</field>
+        <field name="label">TIN</field>
+        <field name="max_length">9</field>
+        <field name="required">True</field>
+        <field name="transform">strip</field>
+    </record>
+    <record id="l10n_ph_export_schema_alphalist_1604e_v1_line_branch" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_alphalist_1604e_v1" />
+        <field name="sequence">20</field>
+        <field name="field_path">record.branch</field>
+        <field name="label">Branch</field>
+        <field name="max_length">3</field>
+        <field name="required">True</field>
+        <field name="transform">strip</field>
+    </record>
+    <record id="l10n_ph_export_schema_alphalist_1604e_v1_line_name" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_alphalist_1604e_v1" />
+        <field name="sequence">30</field>
+        <field name="field_path">record.company_name</field>
+        <field name="label">Registered name</field>
+        <field name="max_length">20</field>
+        <field name="required">True</field>
+        <field name="transform">upper</field>
+    </record>
+    <record id="l10n_ph_export_schema_alphalist_1604e_v1_line_atc" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_alphalist_1604e_v1" />
+        <field name="sequence">40</field>
+        <field name="field_path">record.atc</field>
+        <field name="label">ATC</field>
+        <field name="max_length">10</field>
+        <field name="required">True</field>
+        <field name="transform">upper</field>
+    </record>
+    <record id="l10n_ph_export_schema_alphalist_1604e_v1_line_tax" model="l10n_ph.export.schema.line">
+        <field name="schema_id" ref="l10n_ph_export_schema_alphalist_1604e_v1" />
+        <field name="sequence">50</field>
+        <field name="field_path">record.tax_withheld</field>
+        <field name="label">Tax withheld</field>
+        <field name="max_length">12</field>
+        <field name="padding">0</field>
+        <field name="alignment">right</field>
+        <field name="required">True</field>
+    </record>
+</odoo>

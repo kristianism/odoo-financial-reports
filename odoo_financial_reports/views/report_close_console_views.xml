@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_report_close_console_form" model="ir.ui.view">
+        <field name="name">report.close.console.form</field>
+        <field name="model">report.close.console</field>
+        <field name="arch" type="xml">
+            <form string="Close Console" create="false" delete="false">
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh" class="btn-primary" />
+                    <button name="action_open_checklist" type="object" string="Open checklist" invisible="not checklist_id" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="display_name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="period_type" />
+                            <field name="date_from" />
+                            <field name="date_to" />
+                        </group>
+                        <group>
+                            <field name="checklist_id" invisible="1" />
+                            <field name="checklist_name" />
+                            <field name="checklist_summary" />
+                        </group>
+                    </group>
+                    <group string="Sign-off readiness">
+                        <field name="signoff_status" readonly="1" colspan="2" />
+                    </group>
+                    <notebook>
+                        <page string="Failing assertions" name="assertions">
+                            <field name="failing_line_ids" readonly="1">
+                                <list>
+                                    <field name="name" />
+                                    <field name="tie_target" />
+                                    <field name="source" />
+                                    <field name="expected" />
+                                    <field name="actual" />
+                                    <field name="difference" />
+                                    <field name="note" />
+                                    <button name="action_open" type="object" string="Open" icon="fa-external-link" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Reports" name="reports">
+                            <field name="link_ids" readonly="1">
+                                <list>
+                                    <field name="name" />
+                                    <button name="action_open" type="object" string="Open" icon="fa-external-link" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_close_console" model="ir.actions.act_window">
+        <field name="name">Close Console</field>
+        <field name="res_model">report.close.console</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>

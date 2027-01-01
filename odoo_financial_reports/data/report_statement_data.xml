@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="statement_definition_income_statement" model="report.statement.definition">
+        <field name="code">income_statement</field>
+        <field name="name">Statement of Comprehensive Income</field>
+        <field name="statement_type">income_statement</field>
+        <field name="is_statutory">True</field>
+    </record>
+    <record id="statement_line_is_revenue" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_income_statement" />
+        <field name="sequence">10</field>
+        <field name="code">revenue</field>
+        <field name="name">Revenue</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">income</field>
+        <field name="sign">flip</field>
+    </record>
+    <record id="statement_line_is_other_income" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_income_statement" />
+        <field name="sequence">20</field>
+        <field name="code">other_income</field>
+        <field name="name">Other income</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">income_other</field>
+        <field name="sign">flip</field>
+    </record>
+    <record id="statement_line_is_cost_of_sales" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_income_statement" />
+        <field name="sequence">30</field>
+        <field name="code">cost_of_sales</field>
+        <field name="name">Cost of sales</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">expense_direct_cost</field>
+        <field name="sign">as_is</field>
+    </record>
+    <record id="statement_line_is_gross_profit" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_income_statement" />
+        <field name="sequence">40</field>
+        <field name="code">gross_profit</field>
+        <field name="name">Gross profit</field>
+        <field name="line_type">computed</field>
+        <field name="formula">revenue + other_income - cost_of_sales</field>
+    </record>
+    <record id="statement_line_is_operating_expenses" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_income_statement" />
+        <field name="sequence">50</field>
+        <field name="code">operating_expenses</field>
+        <field name="name">Operating expenses</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">expense,expense_other,expense_depreciation</field>
+        <field name="sign">as_is</field>
+    </record>
+    <record id="statement_line_is_net_income" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_income_statement" />
+        <field name="sequence">60</field>
+        <field name="code">net_income</field>
+        <field name="name">Net income</field>
+        <field name="line_type">computed</field>
+        <field name="formula">gross_profit - operating_expenses</field>
+    </record>
+    <record id="statement_definition_balance_sheet" model="report.statement.definition">
+        <field name="code">balance_sheet</field>
+        <field name="name">Statement of Financial Position</field>
+        <field name="statement_type">balance_sheet</field>
+        <field name="is_statutory">True</field>
+    </record>
+    <record id="statement_line_bs_cash" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">10</field>
+        <field name="code">cash</field>
+        <field name="name">Cash and cash equivalents</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">asset_cash</field>
+    </record>
+    <record id="statement_line_bs_receivables" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">20</field>
+        <field name="code">receivables</field>
+        <field name="name">Trade and other receivables</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">asset_receivable</field>
+    </record>
+    <record id="statement_line_bs_prepayments" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">30</field>
+        <field name="code">prepayments</field>
+        <field name="name">Prepayments</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">asset_prepayments</field>
+    </record>
+    <record id="statement_line_bs_other_current_assets" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">40</field>
+        <field name="code">other_current_assets</field>
+        <field name="name">Other current assets</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">asset_current</field>
+    </record>
+    <record id="statement_line_bs_ppe" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">50</field>
+        <field name="code">ppe</field>
+        <field name="name">Property, plant and equipment</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">asset_fixed</field>
+    </record>
+    <record id="statement_line_bs_other_non_current_assets" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">60</field>
+        <field name="code">other_non_current_assets</field>
+        <field name="name">Other non-current assets</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">asset_non_current</field>
+    </record>
+    <record id="statement_line_bs_total_assets" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">70</field>
+        <field name="code">total_assets</field>
+        <field name="name">Total assets</field>
+        <field name="line_type">computed</field>
+        <field name="formula">cash + receivables + prepayments + other_current_assets + ppe + other_non_current_assets</field>
+    </record>
+    <record id="statement_line_bs_payables" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">80</field>
+        <field name="code">payables</field>
+        <field name="name">Trade and other payables</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">liability_payable,liability_credit_card</field>
+        <field name="sign">flip</field>
+    </record>
+    <record id="statement_line_bs_other_current_liabilities" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">90</field>
+        <field name="code">other_current_liabilities</field>
+        <field name="name">Other current liabilities</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">liability_current</field>
+        <field name="sign">flip</field>
+    </record>
+    <record id="statement_line_bs_non_current_liabilities" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">100</field>
+        <field name="code">non_current_liabilities</field>
+        <field name="name">Non-current liabilities</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">liability_non_current</field>
+        <field name="sign">flip</field>
+    </record>
+    <record id="statement_line_bs_total_liabilities" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">110</field>
+        <field name="code">total_liabilities</field>
+        <field name="name">Total liabilities</field>
+        <field name="line_type">computed</field>
+        <field name="formula">payables + other_current_liabilities + non_current_liabilities</field>
+    </record>
+    <record id="statement_line_bs_equity_total" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">120</field>
+        <field name="code">equity_total</field>
+        <field name="name">Equity accounts</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">equity,equity_unaffected</field>
+        <field name="sign">flip</field>
+        <field name="hidden">True</field>
+    </record>
+    <record id="statement_line_bs_share_capital" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">130</field>
+        <field name="code">share_capital</field>
+        <field name="name">Share capital</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">equity</field>
+        <field name="equity_class">share_capital</field>
+        <field name="sign">flip</field>
+    </record>
+    <record id="statement_line_bs_additional_paid_in_capital" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">140</field>
+        <field name="code">additional_paid_in_capital</field>
+        <field name="name">Additional paid-in capital</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">equity</field>
+        <field name="equity_class">share_premium</field>
+        <field name="sign">flip</field>
+    </record>
+    <record id="statement_line_bs_retained_earnings" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">150</field>
+        <field name="code">retained_earnings</field>
+        <field name="name">Retained earnings</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">equity,equity_unaffected</field>
+        <field name="equity_class">retained_earnings</field>
+        <field name="sign">flip</field>
+    </record>
+    <record id="statement_line_bs_other_equity" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">160</field>
+        <field name="code">other_equity</field>
+        <field name="name">Other equity</field>
+        <field name="line_type">computed</field>
+        <field name="formula">equity_total - share_capital - additional_paid_in_capital - retained_earnings</field>
+    </record>
+    <record id="statement_line_bs_income_ledger" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">170</field>
+        <field name="code">income_ledger</field>
+        <field name="name">Income accounts</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">income,income_other</field>
+        <field name="sign">flip</field>
+        <field name="hidden">True</field>
+    </record>
+    <record id="statement_line_bs_expense_ledger" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">180</field>
+        <field name="code">expense_ledger</field>
+        <field name="name">Expense accounts</field>
+        <field name="line_type">account_type</field>
+        <field name="account_types">expense,expense_other,expense_direct_cost,expense_depreciation</field>
+        <field name="hidden">True</field>
+    </record>
+    <record id="statement_line_bs_current_year_result" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">190</field>
+        <field name="code">current_year_result</field>
+        <field name="name">Current-year result</field>
+        <field name="line_type">computed</field>
+        <field name="formula">income_ledger - expense_ledger</field>
+    </record>
+    <record id="statement_line_bs_total_equity" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">200</field>
+        <field name="code">total_equity</field>
+        <field name="name">Total equity</field>
+        <field name="line_type">computed</field>
+        <field name="formula">equity_total + current_year_result</field>
+    </record>
+    <record id="statement_line_bs_total_liabilities_and_equity" model="report.statement.definition.line">
+        <field name="definition_id" ref="statement_definition_balance_sheet" />
+        <field name="sequence">210</field>
+        <field name="code">total_liabilities_and_equity</field>
+        <field name="name">Total liabilities and equity</field>
+        <field name="line_type">computed</field>
+        <field name="formula">total_liabilities + total_equity</field>
+    </record>
+</odoo>

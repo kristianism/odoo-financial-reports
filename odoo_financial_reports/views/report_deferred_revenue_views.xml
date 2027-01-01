@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_report_deferred_revenue_list" model="ir.ui.view">
+        <field name="name">report.deferred.revenue.list</field>
+        <field name="model">report.deferred.revenue</field>
+        <field name="arch" type="xml">
+            <list string="Deferred revenue">
+                <field name="name" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="source_move_id" />
+                <field name="gl_account_id" />
+                <field name="date_from" />
+                <field name="date_to" />
+                <field name="total_amount" />
+                <field name="months" />
+                <field name="tie_state" />
+            </list>
+        </field>
+    </record>
+    <record id="view_report_deferred_revenue_form" model="ir.ui.view">
+        <field name="name">report.deferred.revenue.form</field>
+        <field name="model">report.deferred.revenue</field>
+        <field name="arch" type="xml">
+            <form string="Deferred revenue register">
+                <header>
+                    <button name="action_generate" type="object" string="Regenerate schedule" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="source_move_id" />
+                            <field name="gl_account_id" />
+                            <field name="revenue_account_id" />
+                        </group>
+                        <group>
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="as_of_date" />
+                            <field name="total_amount" />
+                            <field name="months" readonly="1" />
+                            <field name="monthly_release" readonly="1" />
+                        </group>
+                    </group>
+                    <group string="GL tie">
+                        <group>
+                            <field name="register_balance" />
+                            <field name="gl_balance" />
+                            <field name="tie_difference" />
+                            <field name="tie_state" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Schedule" name="schedule">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="period_start" />
+                                    <field name="period_end" />
+                                    <field name="release_date" />
+                                    <field name="amount" />
+                                    <field name="is_final" />
+                                    <field name="source_document_id" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_deferred_revenue" model="ir.actions.act_window">
+        <field name="name">Deferred Revenue</field>
+        <field name="res_model">report.deferred.revenue</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

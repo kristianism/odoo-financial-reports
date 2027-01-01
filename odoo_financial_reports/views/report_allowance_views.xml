@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_report_allowance_rate_table_list" model="ir.ui.view">
+        <field name="name">report.allowance.rate.table.list</field>
+        <field name="model">report.allowance.rate.table</field>
+        <field name="arch" type="xml">
+            <list string="Allowance rate tables">
+                <field name="version" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="effective_date" />
+                <field name="active" />
+            </list>
+        </field>
+    </record>
+    <record id="view_report_allowance_rate_table_form" model="ir.ui.view">
+        <field name="name">report.allowance.rate.table.form</field>
+        <field name="model">report.allowance.rate.table</field>
+        <field name="arch" type="xml">
+            <form string="Allowance rate table">
+                <sheet>
+                    <group>
+                        <field name="version" />
+                        <field name="company_id" groups="base.group_multi_company" />
+                        <field name="effective_date" />
+                        <field name="active" />
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="bucket" />
+                            <field name="rate" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_allowance_rate_table" model="ir.actions.act_window">
+        <field name="name">Allowance Rate Tables</field>
+        <field name="res_model">report.allowance.rate.table</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_report_allowance_worksheet_list" model="ir.ui.view">
+        <field name="name">report.allowance.worksheet.list</field>
+        <field name="model">report.allowance.worksheet</field>
+        <field name="arch" type="xml">
+            <list string="Doubtful accounts worksheets">
+                <field name="name" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="rate_table_id" />
+                <field name="date_to" />
+                <field name="total_base" />
+                <field name="proposed_allowance" />
+            </list>
+        </field>
+    </record>
+    <record id="view_report_allowance_worksheet_form" model="ir.ui.view">
+        <field name="name">report.allowance.worksheet.form</field>
+        <field name="model">report.allowance.worksheet</field>
+        <field name="arch" type="xml">
+            <form string="Provision for doubtful accounts worksheet">
+                <header>
+                    <button name="action_generate" type="object" string="Generate" class="btn-primary" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="rate_table_id" />
+                            <field name="rate_table_version" readonly="1" />
+                        </group>
+                        <group>
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="posted_only" />
+                            <field name="rounding" />
+                            <field name="total_base" readonly="1" />
+                            <field name="proposed_allowance" readonly="1" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Buckets" name="buckets">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="bucket_label" />
+                                    <field name="item_count" />
+                                    <field name="base_amount" />
+                                    <field name="rate" />
+                                    <field name="provision_amount" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Overrides" name="overrides">
+                            <field name="override_ids">
+                                <list editable="bottom">
+                                    <field name="partner_id" />
+                                    <field name="bucket" />
+                                    <field name="override_rate" />
+                                    <field name="reason" />
+                                    <field name="approver_id" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Worksheet print" name="worksheet_text">
+                            <field name="override_summary" readonly="1" />
+                            <field name="worksheet_text" readonly="1" />
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_allowance_worksheet" model="ir.actions.act_window">
+        <field name="name">Doubtful Accounts Worksheet</field>
+        <field name="res_model">report.allowance.worksheet</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

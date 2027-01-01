@@ -1,0 +1,38 @@
+# Disposable test stack. No production database, no production credentials.
+# Run through scripts/test-odoo.sh, which tears the stack and its volume down.
+name: ofr-test
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ofr_test_pw
+      POSTGRES_DB: postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  odoo:
+    image: odoo:19.0
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ofr_test_pw
+    volumes:
+      - ./:/mnt/extra-addons:ro
+      - ${OFR_OCA_DIR:?set OFR_OCA_DIR}:/mnt/oca:ro
+    command:
+      - odoo
+      - --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons,/mnt/oca/oca-account-financial-tools,/mnt/oca/oca-reporting-engine,/mnt/oca/oca-account-financial-reporting,/mnt/oca/oca-server-ux
+      - --database=ofr_test
+      - --init=odoo_financial_reports
+      - --test-tags=/odoo_financial_reports
+      - --stop-after-init
+      - --without-demo=True
+      - --log-level=info

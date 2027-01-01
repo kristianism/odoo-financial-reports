@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Financial Reports — Odoo</title>
+<style>
+  :root{--brand:#71639e;--ink:#26243a;--muted:#5f5c74;--line:#e5e2ec;--canvas:#f4f3f8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+       color:var(--ink);background:#fff;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto;padding:40px 24px 64px}
+  .head{display:flex;gap:20px;align-items:center;margin-bottom:8px}
+  .head img{width:96px;height:96px;border-radius:20px}
+  h1{font-size:28px;letter-spacing:-.02em;margin:0 0 4px}
+  .summary{color:var(--muted);margin:0}
+  .body{margin-top:28px}
+  h2{font-size:18px;margin:32px 0 8px}
+  p{margin:0 0 12px;max-width:72ch}
+  ul{margin:0 0 12px;padding-left:20px;max-width:72ch}
+  li{margin:4px 0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:var(--canvas);padding:1px 5px;border-radius:4px}
+  .note{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fbfafd;color:var(--muted);font-size:14px;max-width:72ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <img src="icon.png" alt="Financial Reports icon">
+    <div>
+      <h1>Financial Reports</h1>
+      <p class="summary">Financial statements and closing schedules for Odoo Community, computed from posted accounting entries.</p>
+    </div>
+  </div>
+
+  <div class="body">
+    <h2>What it does</h2>
+    <p>Adds the statements and closing schedules a period close needs to Odoo 19 Community without the Enterprise
+      subscription. Each report is computed from posted journal items by account type and prints what its figure
+      ties to, with the difference to 0.01 PHP.</p>
+    <p>A failed tie refuses the export and names the account instead of balancing the statement.</p>
+
+    <h2>Reports</h2>
+    <ul>
+      <li>Income statement, balance sheet, statement of changes in equity, cash flow statement.</li>
+      <li>Prepaid and accrued expense register, deferred revenue, loans and interest,
+        prior-period adjustments, doubtful debt worksheet, fixed asset roll-forward.</li>
+      <li>Bank reconciliation status, subledger tie-out, goods received not invoiced, cut-off exceptions,
+        inventory and cost-of-sales reconciliation.</li>
+      <li>VAT and withholding summaries, sales and purchase books, tax provision and NOLCO, close checklist
+        and certificate.</li>
+      <li>Philippine statutory filings (2307, QAP, SAWT, SLSP, 2550Q, 0619-E, 1604-E) and DAT exports.</li>
+    </ul>
+
+    <h2>Usage</h2>
+    <p>Install from <strong>Apps</strong> on a database with Accounting and the Philippine localization
+      (<code>l10n_ph</code>), then open <strong>Accounting → Reporting → Financial Reports</strong>, choose the
+      company and period, and read the tie line under the totals before exporting.</p>
+
+    <h2>Requirements and limitations</h2>
+    <ul>
+      <li>Odoo 19.0 Community with Accounting and the Philippine localization (<code>l10n_ph</code>).</li>
+      <li>Odoo core addons <code>purchase</code> and <code>stock_account</code>; OCA 19.0 addons
+        <code>account_asset_management</code> and <code>account_tax_balance</code>.</li>
+      <li>Philippine taxpayers only. Some printed labels hardcode PHP and whole-peso presentation;
+        foreign-currency revaluation is not included.</li>
+      <li>Alpha software. It produces files only and does not file returns. Not published on the Odoo Apps
+        Store.</li>
+    </ul>
+
+    <div class="note">Open source under LGPL-3, the same as Odoo Community core.</div>
+  </div>
+</div>
+</body>
+</html>

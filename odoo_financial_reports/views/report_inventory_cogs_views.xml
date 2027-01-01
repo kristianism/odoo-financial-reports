@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_report_inventory_cogs_form" model="ir.ui.view">
+        <field name="name">report.inventory.cogs.wizard.form</field>
+        <field name="model">report.inventory.cogs.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Inventory and COGS Reconciliation">
+                <header>
+                    <button name="action_generate" type="object" string="Generate" class="btn-primary" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="posted_only" />
+                            <field name="rounding" />
+                            <field name="inventory_account_ids" widget="many2many_tags" />
+                            <field name="purchases_account_ids" widget="many2many_tags" />
+                        </group>
+                        <group>
+                            <field name="cogs_account_ids" widget="many2many_tags" />
+                            <field name="revenue_account_ids" widget="many2many_tags" />
+                            <field name="stock_total" readonly="1" />
+                            <field name="gl_inventory_total" readonly="1" />
+                            <field name="stock_difference" readonly="1" />
+                            <field name="stock_state" readonly="1" />
+                        </group>
+                    </group>
+                    <group string="COGS roll-forward and margin">
+                        <group>
+                            <field name="opening_inventory" readonly="1" />
+                            <field name="purchases" readonly="1" />
+                            <field name="closing_inventory" readonly="1" />
+                            <field name="posted_cogs" readonly="1" />
+                            <field name="cogs_rollforward_difference" readonly="1" />
+                            <field name="cogs_state" readonly="1" />
+                        </group>
+                        <group>
+                            <field name="revenue" readonly="1" />
+                            <field name="cost_resolved" readonly="1" />
+                            <field name="gross_margin" readonly="1" />
+                            <field name="gross_margin_display" readonly="1" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Valuation by category" name="categories">
+                            <field name="category_line_ids" readonly="1">
+                                <list>
+                                    <field name="category_name" />
+                                    <field name="valuation_account_id" />
+                                    <field name="stock_at_cost" />
+                                    <field name="gl_balance" />
+                                    <field name="difference" />
+                                    <field name="tie_state" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Unposted moves" name="unposted">
+                            <field name="unposted_line_ids" readonly="1">
+                                <list>
+                                    <field name="reference" />
+                                    <field name="product_name" />
+                                    <field name="date" />
+                                    <field name="quantity" />
+                                    <field name="value" />
+                                    <field name="reason" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_inventory_cogs" model="ir.actions.act_window">
+        <field name="name">Inventory and COGS Reconciliation</field>
+        <field name="res_model">report.inventory.cogs.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>

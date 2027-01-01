@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_report_financial_options_form" model="ir.ui.view">
+        <field name="name">report.financial.options.form</field>
+        <field name="model">report.financial.options</field>
+        <field name="arch" type="xml">
+            <form string="Report options">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="currency_id" />
+                            <field name="date_from" />
+                            <field name="date_to" />
+                        </group>
+                        <group>
+                            <field name="comparative_date_from" />
+                            <field name="comparative_date_to" />
+                            <field name="posted_only" />
+                            <field name="rounding" />
+                        </group>
+                    </group>
+                    <group string="Excluded drafts">
+                        <field name="draft_count" readonly="1" />
+                        <field name="draft_amount" readonly="1" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_report_financial_options_list" model="ir.ui.view">
+        <field name="name">report.financial.options.list</field>
+        <field name="model">report.financial.options</field>
+        <field name="arch" type="xml">
+            <list string="Report options">
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="date_from" />
+                <field name="date_to" />
+                <field name="posted_only" />
+                <field name="draft_count" />
+                <field name="rounding" />
+            </list>
+        </field>
+    </record>
+</odoo>

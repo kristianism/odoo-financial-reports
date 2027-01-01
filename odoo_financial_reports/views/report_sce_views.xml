@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_report_sce_wizard_form" model="ir.ui.view">
+        <field name="name">report.sce.wizard.form</field>
+        <field name="model">report.sce.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Statement of Changes in Equity" class="ofr-statement-form">
+                <header>
+                    <button name="action_generate" type="object" string="Refresh statement" class="btn-secondary" />
+                    <button name="action_print_pdf" type="object" string="Print / PDF" class="btn-primary" />
+                    <button name="action_export_xlsx" type="object" string="Export XLSX" />
+                </header>
+                <sheet>
+                    <div class="ofr-page">
+                        <field name="currency_id" invisible="1" />
+                        <field name="name" invisible="1" />
+                        <field name="preview_html" widget="html" nolabel="1" readonly="1" />
+                    </div>
+                    <notebook class="ofr-details-tabs">
+                        <page string="Options and assertions" name="options">
+                            <group>
+                                <group>
+                                    <field name="company_id" groups="base.group_multi_company" />
+                                    <field name="date_from" />
+                                    <field name="date_to" />
+                                </group>
+                                <group>
+                                    <field name="posted_only" />
+                                    <field name="rounding" />
+                                    <field name="draft_count" readonly="1" />
+                                    <field name="draft_amount" readonly="1" />
+                                </group>
+                            </group>
+                            <div class="ofr-group-title">Tie-Out Assertions</div>
+                            <field name="assertion_ids" readonly="1" nolabel="1">
+                                    <list decoration-danger="state == 'fail'" decoration-success="state == 'pass'">
+                                        <field name="name" />
+                                        <field name="tie_target" />
+                                        <field name="expected" />
+                                        <field name="actual" />
+                                        <field name="difference" />
+                                        <field name="state" />
+                                    </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_sce" model="ir.actions.act_window">
+        <field name="name">Statement of Changes in Equity</field>
+        <field name="res_model">report.sce.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+    <record id="view_report_prior_period_adjustment_list" model="ir.ui.view">
+        <field name="name">report.prior.period.adjustment.list</field>
+        <field name="model">report.prior.period.adjustment</field>
+        <field name="arch" type="xml">
+            <list string="Prior-period adjustments">
+                <field name="name" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="move_id" />
+                <field name="date" />
+                <field name="affected_date_from" />
+                <field name="affected_date_to" />
+                <field name="restated_opening" />
+                <field name="state" />
+                <field name="equity_effect" />
+            </list>
+        </field>
+    </record>
+    <record id="view_report_prior_period_adjustment_form" model="ir.ui.view">
+        <field name="name">report.prior.period.adjustment.form</field>
+        <field name="model">report.prior.period.adjustment</field>
+        <field name="arch" type="xml">
+            <form string="Prior-period adjustment">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="move_id" />
+                            <field name="date" />
+                        </group>
+                        <group>
+                            <field name="affected_date_from" />
+                            <field name="affected_date_to" />
+                            <field name="restated_opening" />
+                            <field name="state" />
+                            <field name="equity_effect" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_prior_period_adjustment" model="ir.actions.act_window">
+        <field name="name">Prior-Period Adjustments</field>
+        <field name="res_model">report.prior.period.adjustment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_report_closed_year_list" model="ir.ui.view">
+        <field name="name">report.closed.year.list</field>
+        <field name="model">report.closed.year</field>
+        <field name="arch" type="xml">
+            <list string="Closed fiscal years">
+                <field name="name" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="date_from" />
+                <field name="date_to" />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+    <record id="view_report_closed_year_form" model="ir.ui.view">
+        <field name="name">report.closed.year.form</field>
+        <field name="model">report.closed.year</field>
+        <field name="arch" type="xml">
+            <form string="Closed fiscal year">
+                <header>
+                    <button
+                        name="action_close_year"
+                        type="object"
+                        string="Mark closed"
+                        class="btn-primary"
+                        invisible="state == 'closed'"
+                    />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                        </group>
+                        <group>
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="state" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_closed_year" model="ir.actions.act_window">
+        <field name="name">Closed Years</field>
+        <field name="res_model">report.closed.year</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

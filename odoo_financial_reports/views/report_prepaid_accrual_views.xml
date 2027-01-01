@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_report_prepaid_accrual_list" model="ir.ui.view">
+        <field name="name">report.prepaid.accrual.list</field>
+        <field name="model">report.prepaid.accrual</field>
+        <field name="arch" type="xml">
+            <list string="Prepaid and accruals">
+                <field name="name" />
+                <field name="kind" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="gl_account_id" />
+                <field name="date_from" />
+                <field name="date_to" />
+                <field name="total_amount" />
+                <field name="months" />
+                <field name="tie_state" />
+            </list>
+        </field>
+    </record>
+    <record id="view_report_prepaid_accrual_form" model="ir.ui.view">
+        <field name="name">report.prepaid.accrual.form</field>
+        <field name="model">report.prepaid.accrual</field>
+        <field name="arch" type="xml">
+            <form string="Prepaid and accrued expense register">
+                <header>
+                    <button name="action_generate" type="object" string="Regenerate schedule" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="kind" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="source_move_id" />
+                            <field name="gl_account_id" />
+                            <field name="expense_account_id" />
+                        </group>
+                        <group>
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="as_of_date" />
+                            <field name="total_amount" />
+                            <field name="months" readonly="1" />
+                            <field name="monthly_amount" readonly="1" />
+                        </group>
+                    </group>
+                    <group string="GL tie">
+                        <group>
+                            <field name="register_balance" />
+                            <field name="gl_balance" />
+                            <field name="tie_difference" />
+                            <field name="tie_state" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Schedule" name="schedule">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="period_start" />
+                                    <field name="period_end" />
+                                    <field name="release_date" />
+                                    <field name="amount" />
+                                    <field name="is_final" />
+                                    <field name="source_document_id" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_prepaid_accrual" model="ir.actions.act_window">
+        <field name="name">Prepaid and Accrual</field>
+        <field name="res_model">report.prepaid.accrual</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

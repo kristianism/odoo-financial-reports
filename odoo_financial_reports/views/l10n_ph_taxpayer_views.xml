@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_l10n_ph_taxpayer_profile_form" model="ir.ui.view">
+        <field name="name">l10n_ph.taxpayer.profile.form</field>
+        <field name="model">l10n_ph.taxpayer.profile</field>
+        <field name="arch" type="xml">
+            <form string="Taxpayer Profile">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id" />
+                            <field name="registered_name" />
+                            <field name="l10n_ph_name_for_bir" readonly="1" />
+                            <field name="l10n_ph_name_rules" readonly="1" />
+                            <field name="taxpayer_type" />
+                            <field name="vat_status" />
+                            <field name="registration_date" />
+                        </group>
+                        <group>
+                            <field name="tin" />
+                            <field name="branch_code" />
+                            <field name="branch_type" />
+                            <field name="rdo_code" />
+                            <field name="fiscal_year_end_month" />
+                            <field name="fiscal_year_end_day" />
+                            <field name="registered_address" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_l10n_ph_export_exception_list" model="ir.ui.view">
+        <field name="name">l10n_ph.export.exception.list</field>
+        <field name="model">l10n_ph.export.exception</field>
+        <field name="arch" type="xml">
+            <list string="Export Exceptions" decoration-danger="severity == 'blocking' and state == 'open'" decoration-warning="severity == 'warning' and state == 'open'">
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="rule_code" />
+                <field name="severity" />
+                <field name="partner_id" />
+                <field name="document_name" />
+                <field name="message" />
+                <field name="state" />
+                <field name="accepted_by_id" optional="show" />
+                <field name="resolved_by_id" optional="show" />
+            </list>
+        </field>
+    </record>
+    <record id="view_l10n_ph_export_exception_form" model="ir.ui.view">
+        <field name="name">l10n_ph.export.exception.form</field>
+        <field name="model">l10n_ph.export.exception</field>
+        <field name="arch" type="xml">
+            <form string="Export Exception">
+                <header>
+                    <button name="action_resolve" type="object" string="Resolve" invisible="state != 'open'" class="btn-primary" />
+                    <button name="action_accept" type="object" string="Accept" invisible="state != 'open'" />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="company_id" />
+                            <field name="rule_code" readonly="1" />
+                            <field name="severity" readonly="1" />
+                            <field name="partner_id" readonly="1" />
+                            <field name="document_name" readonly="1" />
+                        </group>
+                        <group>
+                            <field name="resolved_by_id" readonly="1" />
+                            <field name="resolved_at" readonly="1" />
+                            <field name="accepted_by_id" readonly="1" />
+                            <field name="accepted_at" readonly="1" />
+                        </group>
+                    </group>
+                    <group>
+                        <field name="message" readonly="1" />
+                        <field name="resolution_note" invisible="state == 'open'" />
+                        <field name="acceptance_note" invisible="state != 'accepted'" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_l10n_ph_taxpayer_profile" model="ir.actions.act_window">
+        <field name="name">Taxpayer Profile</field>
+        <field name="res_model">l10n_ph.taxpayer.profile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_l10n_ph_export_exception" model="ir.actions.act_window">
+        <field name="name">PH Export Exceptions</field>
+        <field name="res_model">l10n_ph.export.exception</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_partner_form_l10n_ph_tin" model="ir.ui.view">
+        <field name="name">res.partner.form.l10n.ph.tin</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form" />
+        <field name="arch" type="xml">
+            <field name="vat" position="after">
+                <field name="l10n_ph_branch_type" />
+                <field name="l10n_ph_tin_valid" readonly="1" />
+                <field name="l10n_ph_tin_format_error" readonly="1" />
+                <field name="l10n_ph_name_for_bir" readonly="1" />
+                <field name="l10n_ph_name_rules" readonly="1" />
+            </field>
+        </field>
+    </record>
+</odoo>

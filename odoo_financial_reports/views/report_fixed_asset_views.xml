@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_report_fixed_asset_rollforward_form" model="ir.ui.view">
+        <field name="name">report.fixed.asset.rollforward.wizard.form</field>
+        <field name="model">report.fixed.asset.rollforward.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Fixed Asset Roll-Forward">
+                <header>
+                    <button name="action_generate" type="object" string="Generate" class="btn-primary" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="posted_only" />
+                            <field name="rounding" />
+                            <field name="asset_group_ids" widget="many2many_tags" />
+                        </group>
+                        <group string="Ledger assertions">
+                            <field name="charge_total" />
+                            <field name="posted_depreciation" />
+                            <field name="accumulated_credit" />
+                            <field name="charge_difference" />
+                            <field name="accumulated_difference" />
+                            <field name="ledger_nbv" />
+                            <field name="nbv_difference" />
+                            <field name="nbv_state" />
+                        </group>
+                    </group>
+                    <group string="Roll-forward totals">
+                        <field name="total_opening" />
+                        <field name="total_additions" />
+                        <field name="total_disposals" />
+                        <field name="total_depreciation" />
+                        <field name="total_closing" />
+                    </group>
+                    <notebook>
+                        <page string="Asset classes" name="classes">
+                            <field name="line_ids" readonly="1">
+                                <list>
+                                    <field name="asset_class" />
+                                    <field name="asset_count" />
+                                    <field name="opening" />
+                                    <field name="additions" />
+                                    <field name="disposals" />
+                                    <field name="depreciation" />
+                                    <field name="closing" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_fixed_asset_rollforward" model="ir.actions.act_window">
+        <field name="name">Fixed Asset Roll-Forward</field>
+        <field name="res_model">report.fixed.asset.rollforward.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>

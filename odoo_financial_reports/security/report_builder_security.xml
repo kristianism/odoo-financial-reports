@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="group_report_viewer" model="res.groups">
+        <field name="name">Financial Report Viewer</field>
+    </record>
+    <record id="group_report_editor" model="res.groups">
+        <field name="name">Financial Report Editor</field>
+        <field name="implied_ids" eval="[(4, ref('odoo_financial_reports.group_report_viewer'))]" />
+    </record>
+    <record id="group_report_administrator" model="res.groups">
+        <field name="name">Financial Report Administrator</field>
+        <field name="implied_ids" eval="[(4, ref('odoo_financial_reports.group_report_editor'))]" />
+    </record>
+</odoo>

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Reports · Odoo 19 mockup</title>
+<style>
+  :root{
+    --brand:#71639e;          /* Odoo 19 community colour */
+    --brand-ink:#4b3f74;
+    --brand-soft:#efecf7;
+    --ink:#26243a;
+    --muted:#5f5c74;
+    --canvas:#f4f3f8;
+    --surface:#ffffff;
+    --line:#e5e2ec;
+    --line-strong:#cfcbdb;
+    --ok:#1d6b3d;
+    --ok-bg:#eaf5ee;
+    --warn:#7a5200;
+    --warn-bg:#fdf3dc;
+    --bad:#a3231b;
+    --bad-bg:#fbeae8;
+    --radius:6px;
+    --radius-lg:10px;
+    --shadow:0 1px 2px rgba(38,36,58,.06), 0 4px 12px rgba(38,36,58,.07);
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:var(--font);
+    font-size:14px; line-height:1.45;
+    color:var(--ink); background:var(--canvas);
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:#ded8f2}
+  button{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+
+  /* ---------- app chrome ---------- */
+  .appbar{
+    display:flex;align-items:center;gap:8px;
+    height:46px;padding:0 12px;background:var(--surface);
+    border-bottom:1px solid var(--line);
+  }
+  .icon-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border:0;border-radius:var(--radius);background:transparent;color:var(--muted);cursor:pointer;
+  }
+  .icon-btn:hover{background:var(--brand-soft);color:var(--brand-ink)}
+  .app-name{font-weight:600;font-size:15px;letter-spacing:-.01em}
+  .appbar nav{display:flex;gap:2px;margin-left:10px}
+  .appbar nav button{border:0;background:transparent;padding:7px 10px;border-radius:var(--radius);color:var(--muted);cursor:pointer}
+  .appbar nav button:hover{background:var(--brand-soft);color:var(--brand-ink)}
+  .appbar nav button[aria-current="page"]{color:var(--brand-ink);background:var(--brand-soft);font-weight:600}
+  .appbar .spacer{flex:1}
+  .avatar{width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+
+  .shell{max-width:1180px;margin:0 auto;padding:22px 20px 56px}
+  .crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .crumb span[aria-hidden]{opacity:.6}
+  h1{font-size:22px;line-height:1.2;margin:0;letter-spacing:-.015em}
+  .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  .company{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .company strong{color:var(--ink);font-weight:600}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:14px;flex-wrap:wrap}
+  .tabs button{
+    border:0;background:transparent;padding:10px 14px;font-size:13.5px;color:var(--muted);
+    border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;cursor:pointer;
+  }
+  .tabs button:hover{color:var(--brand-ink)}
+  .tabs button[aria-selected="true"]{color:var(--brand-ink);border-bottom-color:var(--brand);font-weight:600}
+
+  /* ---------- filter bar ---------- */
+  .filterbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    height:34px;padding:0 11px;border:1px solid var(--line-strong);border-radius:var(--radius);
+    background:var(--surface);font-size:13px;color:var(--ink);cursor:pointer;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-ink)}
+  .chip svg{flex:none;color:var(--muted)}
+  .chip .count{color:var(--muted);font-size:12px}
+  .chip .chev{margin-left:2px}
+  .chip[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-ink);font-weight:600}
+  .chip[aria-pressed="true"] .count{color:var(--brand-ink)}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;
+    border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);
+    font-size:13px;font-weight:500;cursor:pointer;
+  }
+  .btn:hover{border-color:var(--brand);color:var(--brand-ink)}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+
+  /* ---------- report sheet ---------- */
+  .sheet{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .sheet-head{padding:16px 20px 12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+  .sheet-meta{font-size:13px;color:var(--muted);margin:0}
+  .sheet-meta strong{color:var(--ink);font-weight:600}
+  .sheet-actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  .table-wrap{overflow-x:auto}
+  table.rep{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+  table.rep.wide{min-width:720px}
+  .table-wrap{-webkit-overflow-scrolling:touch}
+  th,td{padding:6px 18px;vertical-align:middle}
+  thead th{
+    font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);
+    border-bottom:1px solid var(--line-strong);padding-top:14px;padding-bottom:9px;white-space:nowrap;
+  }
+  .table-wrap[role="region"]{position:relative}
+  tbody tr:hover{background:#faf9fd}
+  td.label{padding-left:20px}
+  tr.grp td{font-weight:600;padding-top:11px;padding-bottom:8px}
+  tr.sub td{padding-top:3px;padding-bottom:3px}
+  tr.sub td.label{padding-left:42px}
+  tr.total td{font-weight:600;border-top:1px solid var(--line);padding-left:20px}
+  tr.total td.label{padding-left:20px}
+  tr.major td{font-weight:700;border-top:2px solid var(--ink);border-bottom:3px double var(--ink);padding-top:9px;padding-bottom:9px}
+  tr.gap td{height:9px;padding:0;border:0}
+  .sub-label{color:var(--muted);font-weight:400;font-size:13px}
+  .caret{
+    display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin:0 4px 0 -4px;
+    border:0;background:transparent;color:var(--muted);cursor:pointer;border-radius:4px;
+  }
+  .caret:hover{background:var(--brand-soft);color:var(--brand-ink)}
+  .caret svg{transition:transform .15s ease}
+  .caret[aria-expanded="false"] svg{transform:rotate(-90deg)}
+  .pad{display:inline-block;width:20px;margin-right:4px}
+  .amt{
+    border:0;padding:0;background:transparent;font:inherit;color:inherit;cursor:pointer;
+    text-decoration:underline dotted transparent;text-underline-offset:3px;
+  }
+  .amt:hover{color:var(--brand-ink);text-decoration-color:var(--brand)}
+  .muted-col{color:var(--muted)}
+  body.no-compare .cmp{display:none}
+
+  /* ---------- footer / assertions ---------- */
+  .sheet-foot{padding:12px 20px;border-top:1px solid var(--line);background:#fbfafd;display:flex;flex-direction:column;gap:8px}
+  .tie{display:flex;align-items:flex-start;gap:9px;font-size:12.5px;line-height:1.4}
+  .tie .mark{flex:none;margin-top:1px}
+  .tie.ok{color:var(--ok)}
+  .tie.warn{color:var(--warn)}
+  .tie small{display:block;color:var(--muted);font-size:12px}
+
+  /* ---------- PH filing panel ---------- */
+  .split{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;padding:18px 20px}
+  @media (max-width:860px){.split{grid-template-columns:1fr}}
+  .panel-title{font-size:13px;font-weight:600;margin:0 0 10px}
+  .kv{width:100%;border-collapse:collapse;font-size:13px}
+  .kv td{padding:6px 0;border-bottom:1px solid var(--line)}
+  .kv tr:last-child td{border-bottom:0}
+  .kv td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .run{border:1px solid var(--line);border-radius:8px;padding:11px 12px;margin-bottom:9px}
+  .run-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .run-name{font-weight:600;font-size:13px}
+  .run-meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;letter-spacing:.02em}
+  .pill.ok{background:var(--ok-bg);color:var(--ok)}
+  .pill.warn{background:var(--warn-bg);color:var(--warn)}
+  .pill.bad{background:var(--bad-bg);color:var(--bad)}
+  .exceptions{padding:0 20px 18px}
+  .exc{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+  .exc:last-child{border-bottom:0}
+  .exc .code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:var(--bad);flex:none;padding-top:1px}
+  .exc .what{color:var(--muted)}
+  .exc .what strong{color:var(--ink);font-weight:600}
+
+  /* ---------- drawer ---------- */
+  .backdrop{position:fixed;inset:0;background:rgba(38,36,58,.35);opacity:0;pointer-events:none;transition:opacity .18s ease;z-index:40}
+  .backdrop.open{opacity:1;pointer-events:auto}
+  .drawer{
+    position:fixed;top:0;right:0;bottom:0;width:min(430px,100vw);
+    background:var(--surface);box-shadow:-12px 0 32px rgba(38,36,58,.16);
+    transform:translateX(100%);transition:transform .2s cubic-bezier(.2,.7,.2,1);z-index:50;
+    display:flex;flex-direction:column;
+  }
+  .drawer.open{transform:translateX(0)}
+  .drawer-head{padding:16px 18px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .drawer-head h2{font-size:15px;margin:0}
+  .drawer-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
+  .drawer-body{overflow:auto;flex:1}
+  .dr{width:100%;border-collapse:collapse;font-size:12.5px}
+  .dr th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .dr th.num{text-align:right}
+  .dr td{padding:8px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  .dr td.ref{color:var(--muted);white-space:nowrap}
+  .dr td.num{text-align:right}
+  .drawer-foot{padding:12px 18px;border-top:1px solid var(--line);background:#fbfafd;font-size:12.5px;color:var(--muted)}
+  .drawer-foot strong{color:var(--ink)}
+
+  /* ---------- toast + footnote ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);
+    background:var(--ink);color:#fff;font-size:13px;padding:9px 14px;border-radius:8px;
+    opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;z-index:60;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .mockfoot{font-size:12px;color:var(--muted);margin:14px 2px 0}
+  .scroll-hint{display:none;margin:0;padding:8px 14px 0;font-size:12px;color:var(--muted)}
+  @media (max-width:760px){
+    .scroll-hint{display:block}
+    table.rep.wide td.label, table.rep.wide th:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
+    table.rep.wide tbody tr:hover td.label{background:#faf9fd}
+    table.rep.wide td.cmp-start, table.rep.wide th.cmp-start{box-shadow:inset 2px 0 0 var(--line)}
+  }
+
+  thead tr.grp-head th{border-bottom:0;padding-top:12px;padding-bottom:4px;font-weight:600}
+  thead tr.grp-head th.cur-h{color:var(--ink)}
+  thead tr.grp-head th.prior-h{color:var(--muted);border-left:1px solid var(--line)}
+  tr.grp.divider td{border-top:1px solid var(--line);padding-top:10px}
+  thead tr.sub-head th{padding-top:0}
+  .cmp{color:var(--muted)}
+  tbody td.cmp-start, thead th.cmp-start{border-left:1px solid var(--line)}
+  thead th.cmp-start{border-left-color:var(--line)}
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+  @media (max-width:640px){
+    .shell{padding:16px 12px 44px}
+    .appbar nav{display:none}
+    th,td{padding-left:12px;padding-right:12px}
+    tr.sub td.label{padding-left:30px}
+    .sheet-head{padding:14px 14px 10px}
+    .tabs button{padding:10px 11px}
+  }
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <button class="icon-btn" aria-label="Apps">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+  </button>
+  <span class="app-name">Accounting</span>
+  <nav aria-label="App menu">
+    <button>Dashboard</button>
+    <button>Customers</button>
+    <button>Vendors</button>
+    <button aria-current="page">Reporting</button>
+    <button>Configuration</button>
+  </nav>
+  <span class="spacer"></span>
+  <button class="icon-btn" aria-label="Search">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.2-3.2"/></svg>
+  </button>
+  <button class="icon-btn" aria-label="Activities">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/></svg>
+  </button>
+  <span class="avatar" aria-hidden="true">A</span>
+</header>
+
+<main class="shell">
+  <div class="crumb">Reporting <span aria-hidden="true">›</span> Financial Reports</div>
+  <div class="page-head">
+    <h1>Financial Reports</h1>
+    <span class="company">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/></svg>
+      <span><strong>Sample Company</strong> · PHP</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+    </span>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Reports">
+    <button role="tab" id="tab-is" aria-controls="panel-is" aria-selected="true" data-report="is">Income Statement</button>
+    <button role="tab" id="tab-bs" aria-controls="panel-bs" aria-selected="false" data-report="bs" tabindex="-1">Balance Sheet</button>
+    <button role="tab" id="tab-cf" aria-controls="panel-cf" aria-selected="false" data-report="cf" tabindex="-1">Cash Flow</button>
+    <button role="tab" id="tab-sce" aria-controls="panel-sce" aria-selected="false" data-report="sce" tabindex="-1">Changes in Equity</button>
+    <button role="tab" id="tab-ph" aria-controls="panel-ph" aria-selected="false" data-report="ph" tabindex="-1">PH Filings</button>
+  </div>
+
+  <div class="filterbar" role="toolbar" aria-label="Report period and options">
+    <button class="chip" aria-label="Period 1 January to 30 November 2026">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      1 Jan – 30 Nov 2026
+      <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <button class="chip" id="compareChip" aria-pressed="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h13M4 7l3-3M4 7l3 3M20 17H7M20 17l-3-3M20 17l-3 3"/></svg>
+      Comparison <span class="count">· prior year</span>
+      <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <button class="chip" id="draftChip">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12l5 5L20 7"/></svg>
+      Posted only <span class="count">· 2 draft entries excluded</span>
+    </button>
+  </div>
+
+  <!-- ================= INCOME STATEMENT ================= -->
+  <section class="sheet" id="panel-is" role="tabpanel" aria-labelledby="tab-is">
+    <div class="sheet-head">
+      <p class="sheet-meta"><strong>Sample Company</strong> · 1 Jan – 30 Nov 2026 · posted only · PHP</p>
+      <div class="sheet-actions">
+        <button class="btn" data-export="PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9V3h9l4 4v2"/><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M8 14h8M8 17h5"/></svg>PDF
+        </button>
+        <button class="btn" data-export="XLSX">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9V3h9l4 4v2"/><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M9 13l6 5M15 13l-6 5"/></svg>XLSX
+        </button>
+      </div>
+    </div>
+    <p class="scroll-hint">Scroll the table sideways for the comparison columns.</p>
+    <div class="table-wrap" role="region" aria-label="Income Statement table" tabindex="0">
+      <table class="rep wide">
+        <thead>
+          <tr class="grp-head">
+            <th scope="col" rowspan="2">Account</th>
+            <th scope="colgroup" colspan="2" class="num cur-h">Current period</th>
+            <th scope="colgroup" colspan="2" class="num prior-h cmp">Prior year</th>
+          </tr>
+          <tr class="sub-head">
+            <th scope="col" class="num">Nov 2026</th>
+            <th scope="col" class="num">YTD Jan–Nov 2026</th>
+            <th scope="col" class="num cmp cmp-start">Nov 2025</th>
+            <th scope="col" class="num cmp">YTD Jan–Nov 2025</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="grp">
+            <td class="label"><button class="caret" aria-expanded="true" data-group="rev" aria-label="Collapse revenue"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button>Revenue</td>
+            <td class="num"><button class="amt" data-line="revenue">462,000.00</button></td>
+            <td class="num"><button class="amt" data-line="revenue">4,820,000.00</button></td>
+            <td class="num cmp cmp-start"><button class="amt" data-line="revenue">402,000.00</button></td>
+            <td class="num cmp"><button class="amt" data-line="revenue">4,180,000.00</button></td>
+          </tr>
+          <tr class="sub" data-child="rev"><td class="label"><span class="sub-label">VATable sales</span></td><td class="num muted-col">418,000.00</td><td class="num muted-col">4,360,000.00</td><td class="num cmp cmp-start muted-col">364,000.00</td><td class="num cmp muted-col">3,780,000.00</td></tr>
+          <tr class="sub" data-child="rev"><td class="label"><span class="sub-label">Zero-rated sales</span></td><td class="num muted-col">44,000.00</td><td class="num muted-col">460,000.00</td><td class="num cmp cmp-start muted-col">38,000.00</td><td class="num cmp muted-col">400,000.00</td></tr>
+          <tr class="total"><td class="label">Cost of sales</td><td class="num">(325,000.00)</td><td class="num">(3,410,000.00)</td><td class="num cmp cmp-start">(330,000.00)</td><td class="num cmp">(3,180,000.00)</td></tr>
+          <tr class="total"><td class="label">Gross profit</td><td class="num">137,000.00</td><td class="num">1,410,000.00</td><td class="num cmp cmp-start">72,000.00</td><td class="num cmp">1,000,000.00</td></tr>
+          <tr class="gap"><td colspan="5"></td></tr>
+          <tr class="grp divider">
+            <td class="label"><button class="caret" aria-expanded="true" data-group="opex" aria-label="Collapse operating expenses"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button>Operating expenses</td>
+            <td class="num"><button class="amt" data-line="opex">(74,000.00)</button></td>
+            <td class="num"><button class="amt" data-line="opex">(796,000.00)</button></td>
+            <td class="num cmp cmp-start"><button class="amt" data-line="opex">(68,000.00)</button></td>
+            <td class="num cmp"><button class="amt" data-line="opex">(930,000.00)</button></td>
+          </tr>
+          <tr class="sub" data-child="opex"><td class="label"><span class="sub-label">Salaries and wages</span></td><td class="num">(39,000.00)</td><td class="num">(420,000.00)</td><td class="num cmp cmp-start">(36,000.00)</td><td class="num cmp">(500,000.00)</td></tr>
+          <tr class="sub" data-child="opex"><td class="label"><span class="sub-label">Rent</span></td><td class="num">(8,000.00)</td><td class="num">(96,000.00)</td><td class="num cmp cmp-start">(8,000.00)</td><td class="num cmp">(96,000.00)</td></tr>
+          <tr class="sub" data-child="opex"><td class="label"><span class="sub-label">Depreciation</span></td><td class="num">(7,600.00)</td><td class="num">(84,000.00)</td><td class="num cmp cmp-start">(7,000.00)</td><td class="num cmp">(70,000.00)</td></tr>
+          <tr class="sub" data-child="opex"><td class="label"><span class="sub-label">Utilities</span></td><td class="num">(5,200.00)</td><td class="num">(58,000.00)</td><td class="num cmp cmp-start">(4,800.00)</td><td class="num cmp">(60,000.00)</td></tr>
+          <tr class="sub" data-child="opex"><td class="label"><span class="sub-label">Supplies</span></td><td class="num">(6,400.00)</td><td class="num">(62,000.00)</td><td class="num cmp cmp-start">(5,600.00)</td><td class="num cmp">(66,000.00)</td></tr>
+          <tr class="sub" data-child="opex"><td class="label"><span class="sub-label">Professional fees</span></td><td class="num">(4,800.00)</td><td class="num">(46,000.00)</td><td class="num cmp cmp-start">(4,100.00)</td><td class="num cmp">(58,000.00)</td></tr>
+          <tr class="sub" data-child="opex"><td class="label"><span class="sub-label">Other operating costs</span></td><td class="num">(3,000.00)</td><td class="num">(30,000.00)</td><td class="num cmp cmp-start">(2,500.00)</td><td class="num cmp">(80,000.00)</td></tr>
+          <tr class="total"><td class="label">Operating income</td><td class="num">63,000.00</td><td class="num">614,000.00</td><td class="num cmp cmp-start">4,000.00</td><td class="num cmp">70,000.00</td></tr>
+          <tr class="gap"><td colspan="5"></td></tr>
+          <tr class="grp divider"><td class="label">Non-operating items</td><td class="num"></td><td class="num"></td><td class="num cmp cmp-start"></td><td class="num cmp"></td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Other income</span></td><td class="num">4,000.00</td><td class="num">52,000.00</td><td class="num cmp cmp-start">3,000.00</td><td class="num cmp">30,000.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Finance costs</span></td><td class="num">(2,000.00)</td><td class="num">(24,000.00)</td><td class="num cmp cmp-start">(2,500.00)</td><td class="num cmp">(36,000.00)</td></tr>
+          <tr class="total"><td class="label">Income before tax</td><td class="num">65,000.00</td><td class="num">642,000.00</td><td class="num cmp cmp-start">4,500.00</td><td class="num cmp">64,000.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Income tax expense</span></td><td class="num">(16,250.00)</td><td class="num">(160,500.00)</td><td class="num cmp cmp-start">(1,125.00)</td><td class="num cmp">(16,000.00)</td></tr>
+          <tr class="major"><td class="label">Net income</td><td class="num">48,750.00</td><td class="num">481,500.00</td><td class="num cmp cmp-start">3,375.00</td><td class="num cmp">48,000.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sheet-foot">
+      <div class="tie ok">
+        <svg class="mark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+        <div>Ties to the ledger: net income equals the income and expense movement for the period and the balance sheet movement in the current-year result.
+          <small>Difference 0.00 PHP · compared against the trial balance of 30 Nov 2026</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BALANCE SHEET ================= -->
+  <section class="sheet" id="panel-bs" role="tabpanel" aria-labelledby="tab-bs" hidden>
+    <div class="sheet-head">
+      <p class="sheet-meta"><strong>Sample Company</strong> · as at 30 Nov 2026 · posted only · PHP</p>
+      <div class="sheet-actions">
+        <button class="btn" data-export="PDF"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9V3h9l4 4v2"/><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M8 14h8M8 17h5"/></svg>PDF</button>
+        <button class="btn" data-export="XLSX"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9V3h9l4 4v2"/><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M9 13l6 5M15 13l-6 5"/></svg>XLSX</button>
+      </div>
+    </div>
+    <p class="scroll-hint">Scroll the table sideways for the comparison columns.</p>
+    <div class="table-wrap" role="region" aria-label="Balance Sheet table" tabindex="0">
+      <table class="rep wide">
+        <thead>
+          <tr>
+            <th scope="col">Account</th>
+            <th scope="col" class="num">30 Nov 2026</th>
+            <th scope="col" class="num cmp cmp-start">31 Dec 2025</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="grp"><td class="label">Assets</td><td class="num"></td><td class="num cmp cmp-start"></td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Cash and cash equivalents</span></td><td class="num"><button class="amt" data-line="cash">1,286,400.00</button></td><td class="num cmp cmp-start">1,100,000.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Trade receivables</span></td><td class="num">812,000.00</td><td class="num cmp cmp-start">690,000.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Inventory</span></td><td class="num">1,904,000.00</td><td class="num cmp cmp-start">1,650,000.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Prepaid expenses</span></td><td class="num">58,000.00</td><td class="num cmp cmp-start">46,000.00</td></tr>
+          <tr class="total"><td class="label">Current assets</td><td class="num">4,060,400.00</td><td class="num cmp cmp-start">3,486,000.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Property and equipment, net</span></td><td class="num">612,000.00</td><td class="num cmp cmp-start">604,000.00</td></tr>
+          <tr class="total"><td class="label">Total assets</td><td class="num">4,672,400.00</td><td class="num cmp cmp-start">4,090,000.00</td></tr>
+          <tr class="gap"><td colspan="3"></td></tr>
+          <tr class="grp"><td class="label">Liabilities</td><td class="num"></td><td class="num cmp cmp-start"></td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Trade payables</span></td><td class="num">968,000.00</td><td class="num cmp cmp-start">900,000.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Output VAT payable</span></td><td class="num">74,300.00</td><td class="num cmp cmp-start">61,000.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Withholding tax payable</span></td><td class="num">12,600.00</td><td class="num cmp cmp-start">10,500.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Accrued expenses</span></td><td class="num">96,000.00</td><td class="num cmp cmp-start">74,500.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Loans payable, current</span></td><td class="num">250,000.00</td><td class="num cmp cmp-start">200,000.00</td></tr>
+          <tr class="total"><td class="label">Total current liabilities</td><td class="num">1,400,900.00</td><td class="num cmp cmp-start">1,246,000.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Loans payable, non-current</span></td><td class="num">500,000.00</td><td class="num cmp cmp-start">554,000.00</td></tr>
+          <tr class="total"><td class="label">Total liabilities</td><td class="num">1,900,900.00</td><td class="num cmp cmp-start">1,800,000.00</td></tr>
+          <tr class="gap"><td colspan="3"></td></tr>
+          <tr class="grp"><td class="label">Equity</td><td class="num"></td><td class="num cmp cmp-start"></td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Share capital</span></td><td class="num">1,000,000.00</td><td class="num cmp cmp-start">1,000,000.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Retained earnings</span></td><td class="num">1,290,000.00</td><td class="num cmp cmp-start">1,236,000.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Current-year result</span></td><td class="num">481,500.00</td><td class="num cmp cmp-start">54,000.00</td></tr>
+          <tr class="total"><td class="label">Total equity</td><td class="num">2,771,500.00</td><td class="num cmp cmp-start">2,290,000.00</td></tr>
+          <tr class="major"><td class="label">Total liabilities and equity</td><td class="num">4,672,400.00</td><td class="num cmp cmp-start">4,090,000.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sheet-foot">
+      <div class="tie ok">
+        <svg class="mark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+        <div>Balances: assets = liabilities + equity at every column date.
+          <small>Difference 0.00 PHP · current-year result computed from income and expense accounts, not read from a single equity account</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CASH FLOW ================= -->
+  <section class="sheet" id="panel-cf" role="tabpanel" aria-labelledby="tab-cf" hidden>
+    <div class="sheet-head">
+      <p class="sheet-meta"><strong>Sample Company</strong> · 1 Jan – 30 Nov 2026 · indirect method · PHP</p>
+      <div class="sheet-actions">
+        <button class="btn" data-export="PDF"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9V3h9l4 4v2"/><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M8 14h8M8 17h5"/></svg>PDF</button>
+        <button class="btn" data-export="XLSX"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9V3h9l4 4v2"/><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M9 13l6 5M15 13l-6 5"/></svg>XLSX</button>
+      </div>
+    </div>
+    <div class="table-wrap" role="region" aria-label="Cash Flow Statement table" tabindex="0">
+      <table class="rep">
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col" class="num">YTD 2026</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="grp"><td class="label">Operating activities</td><td class="num"></td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Net income</span></td><td class="num">481,500.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Depreciation</span></td><td class="num">84,000.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Change in trade receivables</span></td><td class="num">(122,000.00)</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Change in inventory</span></td><td class="num">(254,000.00)</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Change in prepaid expenses</span></td><td class="num">(12,000.00)</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Change in trade payables</span></td><td class="num">68,000.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Change in accrued expenses</span></td><td class="num">21,500.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Change in VAT payable</span></td><td class="num">13,300.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Change in withholding tax payable</span></td><td class="num">2,100.00</td></tr>
+          <tr class="total"><td class="label">Net cash from operating activities</td><td class="num">282,400.00</td></tr>
+          <tr class="grp"><td class="label">Investing activities</td><td class="num"></td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Purchase of property and equipment</span></td><td class="num">(92,000.00)</td></tr>
+          <tr class="total"><td class="label">Net cash used in investing activities</td><td class="num">(92,000.00)</td></tr>
+          <tr class="grp"><td class="label">Financing activities</td><td class="num"></td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Loan repayments, net</span></td><td class="num">(4,000.00)</td></tr>
+          <tr class="total"><td class="label">Net cash used in financing activities</td><td class="num">(4,000.00)</td></tr>
+          <tr class="total"><td class="label">Net increase in cash</td><td class="num">186,400.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Cash at beginning of period</span></td><td class="num">1,100,000.00</td></tr>
+          <tr class="major"><td class="label">Cash at end of period</td><td class="num">1,286,400.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sheet-foot">
+      <div class="tie ok">
+        <svg class="mark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+        <div>Cash movement ties: closing cash equals opening cash plus the net change, and equals the balance sheet cash line.
+          <small>Difference 0.00 PHP · every liquidity line allocated to exactly one activity · 0 unclassified</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATEMENT OF CHANGES IN EQUITY ================= -->
+  <section class="sheet" id="panel-sce" role="tabpanel" aria-labelledby="tab-sce" hidden>
+    <div class="sheet-head">
+      <p class="sheet-meta"><strong>Sample Company</strong> · 1 Jan – 30 Nov 2026 · PHP</p>
+      <div class="sheet-actions">
+        <button class="btn" data-export="PDF"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9V3h9l4 4v2"/><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M8 14h8M8 17h5"/></svg>PDF</button>
+        <button class="btn" data-export="XLSX"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9V3h9l4 4v2"/><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M9 13l6 5M15 13l-6 5"/></svg>XLSX</button>
+      </div>
+    </div>
+    <div class="table-wrap" role="region" aria-label="Statement of Changes in Equity table" tabindex="0">
+      <table class="rep">
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col" class="num">Share capital</th>
+            <th scope="col" class="num">Retained earnings</th>
+            <th scope="col" class="num">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="grp"><td class="label">Balance at 1 January 2026</td><td class="num">1,000,000.00</td><td class="num">1,290,000.00</td><td class="num">2,290,000.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Net income</span></td><td class="num muted-col">—</td><td class="num">481,500.00</td><td class="num">481,500.00</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Dividends declared</span></td><td class="num muted-col">—</td><td class="num muted-col">—</td><td class="num muted-col">—</td></tr>
+          <tr class="sub"><td class="label"><span class="sub-label">Transfers and appropriations</span></td><td class="num muted-col">—</td><td class="num muted-col">—</td><td class="num muted-col">—</td></tr>
+          <tr class="major"><td class="label">Balance at 30 November 2026</td><td class="num">1,000,000.00</td><td class="num">1,771,500.00</td><td class="num">2,771,500.00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sheet-foot">
+      <div class="tie ok">
+        <svg class="mark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+        <div>Closing column equals the balance sheet equity lines; opening equals the prior period close.
+          <small>Difference 0.00 PHP · every row traces to a posted equity entry or to net income · nothing keyed in</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PH FILINGS ================= -->
+  <section class="sheet" id="panel-ph" role="tabpanel" aria-labelledby="tab-ph" hidden>
+    <div class="sheet-head">
+      <p class="sheet-meta"><strong>Sample Company</strong> · quarter ended 30 Sep 2026 · BIR outputs · PHP</p>
+      <div class="sheet-actions">
+        <button class="btn" data-export="SLSP">SLSP DAT</button>
+        <button class="btn" data-export="QAP">QAP DAT</button>
+        <button class="btn" data-export="2307">2307 PDF</button>
+      </div>
+    </div>
+    <div class="split">
+      <div>
+        <h2 class="panel-title">BIR Form 2550Q — worksheet</h2>
+        <table class="kv">
+          <tbody>
+            <tr><td>VATable sales</td><td>1,340,000.00</td></tr>
+            <tr><td>Output tax (12%)</td><td>160,800.00</td></tr>
+            <tr><td>Zero-rated sales</td><td>—</td></tr>
+            <tr><td>Exempt sales</td><td>—</td></tr>
+            <tr><td>Input tax on domestic purchases</td><td>110,400.00</td></tr>
+            <tr><td>Input tax carried over from previous quarter</td><td>12,000.00</td></tr>
+            <tr><td><strong>Net VAT payable</strong></td><td><strong>38,400.00</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="tie ok" style="margin-top:10px">
+          <svg class="mark" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>
+          <div>Ties to the ledger: output VAT equals sales tax lines and equals the SLSP sales total.
+            <small>Difference 0.00 PHP · the advisory exceptions below do not block the export</small>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="panel-title">Export runs</h2>
+        <div class="run">
+          <div class="run-head"><span class="run-name">SLSP · sales and purchases</span><span class="pill ok">Tied</span></div>
+          <div class="run-meta">Schema v2.3 · run 2 · 12 Nov 2026 09:14 · control total 1,340,000.00</div>
+        </div>
+        <div class="run">
+          <div class="run-head"><span class="run-name">QAP · 1601-EQ attachment</span><span class="pill ok">Tied</span></div>
+          <div class="run-meta">Schema v1.9 · run 1 · 12 Nov 2026 09:15 · control total 23,400.00 = 2307 issued</div>
+        </div>
+        <div class="run">
+          <div class="run-head"><span class="run-name">SAWT · customer withholding</span><span class="pill ok">Tied</span></div>
+          <div class="run-meta">Schema v1.4 · run 1 · 12 Nov 2026 09:15 · control total 8,600.00</div>
+        </div>
+        <div class="run">
+          <div class="run-head"><span class="run-name">2307 · certificates issued</span><span class="pill ok">Tied</span></div>
+          <div class="run-meta">12 payees · 12 Nov 2026 09:16 · shares the QAP dataset</div>
+        </div>
+      </div>
+    </div>
+    <div class="exceptions">
+      <h2 class="panel-title">Exceptions</h2>
+      <div class="exc">
+        <span class="code">TIN-001</span>
+        <span class="what"><strong>Northern Hardware Trading</strong> — TIN has 8 digits; the 9-digit TIN plus 3-digit branch is required. <em>Advisory</em>: the payee sits below the eSAP threshold and is not part of the DAT.</span>
+      </div>
+      <div class="exc">
+        <span class="code">VAT-002</span>
+        <span class="what"><strong>Two draft bills</strong> carry an out-of-scope tax line and are excluded from the export. <em>Advisory</em>.</span>
+      </div>
+      <div class="exc">
+        <span class="code">PER-001</span>
+        <span class="what"><strong>Quarter already has a run.</strong> A new run is created as version 2 and version 1 stays intact with its hash.</span>
+      </div>
+    </div>
+  </section>
+
+  <p class="mockfoot">Mockup · synthetic figures for layout review · amounts reconcile across the four statements</p>
+</main>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <h2 id="drawerTitle">Journal items</h2>
+      <p id="drawerSub"></p>
+    </div>
+    <button class="icon-btn" id="drawerClose" aria-label="Close journal items">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <table class="dr">
+      <thead><tr><th>Date</th><th>Reference</th><th>Label</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead>
+      <tbody id="drawerRows"></tbody>
+    </table>
+  </div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---- tabs ---- */
+  var tabs = [].slice.call(document.querySelectorAll('.tabs [role="tab"]'));
+  var panels = tabs.map(function(t){ return document.getElementById(t.getAttribute('aria-controls')); });
+  function selectTab(tab){
+    tabs.forEach(function(t, i){
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panels[i].hidden = !on;
+    });
+    tab.focus();
+  }
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){ selectTab(tab); });
+    tab.addEventListener('keydown', function(e){
+      var i = tabs.indexOf(tab), n = tabs.length;
+      if(e.key === 'ArrowRight'){ e.preventDefault(); selectTab(tabs[(i+1)%n]); }
+      if(e.key === 'ArrowLeft'){ e.preventDefault(); selectTab(tabs[(i-1+n)%n]); }
+    });
+  });
+
+  /* ---- comparison toggle ---- */
+  var cmp = document.getElementById('compareChip');
+  cmp.addEventListener('click', function(){
+    var on = cmp.getAttribute('aria-pressed') !== 'true';
+    cmp.setAttribute('aria-pressed', on ? 'true' : 'false');
+    document.body.classList.toggle('no-compare', !on);
+  });
+
+  /* ---- fold groups ---- */
+  [].slice.call(document.querySelectorAll('.caret')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      var group = btn.getAttribute('data-group');
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      [].slice.call(document.querySelectorAll('[data-child="' + group + '"]')).forEach(function(r){
+        r.hidden = open;
+      });
+    });
+  });
+
+  /* ---- draft chip ---- */
+  document.getElementById('draftChip').addEventListener('click', function(){
+    toast('Drafts are excluded from every total. Turn them on in the report options.');
+  });
+
+  /* ---- export buttons ---- */
+  [].slice.call(document.querySelectorAll('[data-export]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      toast('Mockup only — the ' + b.getAttribute('data-export') + ' export is not wired in this preview.');
+    });
+  });
+
+  /* ---- drill-down drawer ---- */
+  var DATA = {
+    revenue: {title:'Revenue', sub:'4,820,000.00 · 1 Jan – 30 Nov 2026', rows:[
+      ['28 Nov','INV/2026/0031','Sample Customer A','418,000.00',''],
+      ['19 Nov','INV/2026/0030','Sample Customer B','44,000.00',''],
+      ['02 Nov','INV/2026/0029','Counter sales','','']
+    ], foot:'Opening 0.00 · movement 4,820,000.00 · closing 4,820,000.00'},
+    opex: {title:'Operating expenses', sub:'796,000.00 · 1 Jan – 30 Nov 2026', rows:[
+      ['30 Nov','PAY/2026/0114','Salaries and wages','39,000.00',''],
+      ['01 Nov','BNK/2026/0077','Rent','8,000.00',''],
+      ['30 Nov','DEP/2026/0011','Depreciation','7,600.00',''],
+      ['29 Nov','BNK/2026/0079','Utilities','5,200.00','']
+    ], foot:'Showing 4 of 118 lines · total 796,000.00'},
+    cash: {title:'Cash and cash equivalents', sub:'1,286,400.00 · as at 30 Nov 2026', rows:[
+      ['30 Nov','BNK/2026/0081','Bank current account','986,400.00',''],
+      ['30 Nov','CSH/2026/0012','Petty cash','12,000.00',''],
+      ['30 Nov','BNK/2026/0080','Cash in transit','288,000.00','']
+    ], foot:'Ties to bank balance per statement: difference 0.00 PHP'}
+  };
+
+  var drawer = document.getElementById('drawer'), backdrop = document.getElementById('backdrop');
+  var dTitle = document.getElementById('drawerTitle'), dSub = document.getElementById('drawerSub');
+  var dRows = document.getElementById('drawerRows'), dFoot = document.getElementById('drawerFoot');
+  var lastFocus = null;
+
+  function cell(text, cls){
+    var td = document.createElement('td');
+    if(cls) td.className = cls;
+    td.textContent = text;
+    return td;
+  }
+  function openDrawer(key){
+    var d = DATA[key];
+    if(!d) return;
+    dTitle.textContent = d.title;
+    dSub.textContent = d.sub;
+    dRows.textContent = '';
+    d.rows.forEach(function(r){
+      var tr = document.createElement('tr');
+      tr.appendChild(cell(r[0]));
+      tr.appendChild(cell(r[1], 'ref'));
+      tr.appendChild(cell(r[2]));
+      tr.appendChild(cell(r[3], 'num'));
+      tr.appendChild(cell(r[4], 'num'));
+      dRows.appendChild(tr);
+    });
+    dFoot.textContent = d.foot;
+    lastFocus = document.activeElement;
+    drawer.classList.add('open');
+    backdrop.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.getElementById('drawerClose').focus();
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');
+    backdrop.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    if(lastFocus) lastFocus.focus();
+  }
+
+  [].slice.call(document.querySelectorAll('.amt')).forEach(function(b){
+    b.addEventListener('click', function(){ openDrawer(b.getAttribute('data-line')); });
+  });
+  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && drawer.classList.contains('open')) closeDrawer();
+  });
+
+  /* ---- toast ---- */
+  var toastEl = document.getElementById('toast'), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+  }
+})();
+</script>
+</body>
+</html>

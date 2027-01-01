@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_report_close_certificate_list" model="ir.ui.view">
+        <field name="name">report.close.certificate.list</field>
+        <field name="model">report.close.certificate</field>
+        <field name="arch" type="xml">
+            <list string="Close certificates">
+                <field name="name" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="date_from" />
+                <field name="date_to" />
+                <field name="signoff_user_id" />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+    <record id="view_report_close_certificate_form" model="ir.ui.view">
+        <field name="name">report.close.certificate.form</field>
+        <field name="model">report.close.certificate</field>
+        <field name="arch" type="xml">
+            <form string="Close certificate">
+                <header>
+                    <button name="action_issue" type="object" string="Issue certificate" class="btn-primary" invisible="state == 'issued'" />
+                    <button name="action_verify_hash" type="object" string="Verify hash" invisible="state != 'issued'" />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="posted_only" />
+                            <field name="checklist_id" />
+                        </group>
+                        <group>
+                            <field name="trial_balance_hash" />
+                            <field name="signoff_user_id" />
+                            <field name="signoff_at" />
+                        </group>
+                    </group>
+                    <group string="Lock dates recorded at sign-off (set by the approver, never by this module)">
+                        <field name="fiscalyear_lock_date" />
+                        <field name="tax_lock_date" />
+                        <field name="sale_lock_date" />
+                        <field name="purchase_lock_date" />
+                        <field name="hard_lock_date" />
+                    </group>
+                    <notebook>
+                        <page string="Evidence pack" name="evidence_pack">
+                            <field name="evidence_pack" readonly="1" />
+                            <field name="trial_balance_snapshot" />
+                            <field name="checklist_result" />
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_close_certificate" model="ir.actions.act_window">
+        <field name="name">Close Certificates</field>
+        <field name="res_model">report.close.certificate</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

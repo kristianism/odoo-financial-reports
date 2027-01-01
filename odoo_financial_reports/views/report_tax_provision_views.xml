@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_report_nolco_register_list" model="ir.ui.view">
+        <field name="name">report.nolco.register.list</field>
+        <field name="model">report.nolco.register</field>
+        <field name="arch" type="xml">
+            <list string="NOLCO register">
+                <field name="name" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="loss_year" />
+                <field name="original_amount" />
+                <field name="used_amount" />
+                <field name="remaining_amount" />
+                <field name="expiry_year" />
+            </list>
+        </field>
+    </record>
+    <record id="view_report_nolco_register_form" model="ir.ui.view">
+        <field name="name">report.nolco.register.form</field>
+        <field name="model">report.nolco.register</field>
+        <field name="arch" type="xml">
+            <form string="NOLCO register">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="loss_year" />
+                            <field name="original_amount" />
+                            <field name="carryforward_years" />
+                        </group>
+                        <group>
+                            <field name="expiry_year" readonly="1" />
+                            <field name="used_amount" readonly="1" />
+                            <field name="remaining_amount" readonly="1" />
+                            <field name="active" />
+                        </group>
+                    </group>
+                    <field name="usage_ids">
+                        <list editable="bottom">
+                            <field name="usage_year" />
+                            <field name="amount" />
+                            <field name="note" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_nolco_register" model="ir.actions.act_window">
+        <field name="name">NOLCO Register</field>
+        <field name="res_model">report.nolco.register</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_report_book_tax_wizard_form" model="ir.ui.view">
+        <field name="name">report.book.tax.wizard.form</field>
+        <field name="model">report.book.tax.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Book-to-Tax Reconciliation">
+                <header>
+                    <button name="action_generate" type="object" string="Generate" class="btn-primary" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="date_from" />
+                            <field name="date_to" />
+                            <field name="posted_only" />
+                            <field name="rounding" />
+                            <field name="tax_rate" />
+                        </group>
+                        <group string="Computation">
+                            <field name="accounting_profit" readonly="1" />
+                            <field name="permanent_total" readonly="1" />
+                            <field name="nolco_used" readonly="1" />
+                            <field name="taxable_income" readonly="1" />
+                            <field name="tax_provision" readonly="1" />
+                        </group>
+                    </group>
+                    <group string="Exceptions and expiry">
+                        <group>
+                            <field name="tax_exception_count" readonly="1" />
+                            <field name="unclassified_tax_amount" readonly="1" />
+                        </group>
+                        <group>
+                            <field name="nolco_expiring_count" readonly="1" />
+                            <field name="nolco_expired_count" readonly="1" />
+                        </group>
+                    </group>
+                    <field name="reconciliation_text" readonly="1" />
+                    <notebook>
+                        <page string="Permanent differences" name="permanent">
+                            <field name="permanent_line_ids">
+                                <list editable="bottom">
+                                    <field name="name" />
+                                    <field name="amount" />
+                                    <field name="note" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="NOLCO schedule" name="nolco">
+                            <field name="nolco_line_ids" readonly="1">
+                                <list>
+                                    <field name="loss_year" />
+                                    <field name="original_amount" />
+                                    <field name="used_in_year" />
+                                    <field name="remaining_amount" />
+                                    <field name="expiry_year" />
+                                    <field name="expiry_flag" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Tax classification exceptions" name="exceptions">
+                            <field name="tax_exception_line_ids" readonly="1">
+                                <list>
+                                    <field name="move_name" />
+                                    <field name="tax_id" />
+                                    <field name="date" />
+                                    <field name="amount" />
+                                    <field name="reason" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_report_book_tax_wizard" model="ir.actions.act_window">
+        <field name="name">Book-to-Tax Reconciliation</field>
+        <field name="res_model">report.book.tax.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+</odoo>
