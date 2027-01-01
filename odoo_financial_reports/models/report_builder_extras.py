@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """v1.1 builder extras: style template, exclusions, filters, notes tags and comparisons."""
 
 from decimal import ROUND_HALF_UP, Decimal

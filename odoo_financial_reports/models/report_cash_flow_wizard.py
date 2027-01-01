@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Cash flow wizard: builds the indirect presentation and the direct validation from one allocation dataset."""
 
 from decimal import Decimal

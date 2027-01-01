@@ -147,4 +147,6 @@ Tests use synthetic fixtures only. No production data or credentials belong in t
 
 ## License
 
-LGPL-3. See [LICENSE](LICENSE).
+LGPL-3.0-only, the same license as Odoo Community core. The `LICENSE` file holds the verbatim
+LGPL-3.0 text, source files carry `SPDX-License-Identifier: LGPL-3.0-only`, and `__manifest__.py` uses
+Odoo's `LGPL-3` manifest key for the same license.

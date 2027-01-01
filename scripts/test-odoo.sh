@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: LGPL-3.0-only
 # Run the Odoo test suite of odoo_financial_reports in disposable containers.
 # Creates its own postgres container and database, then removes both.
 set -uo pipefail

@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Assertion block: every report states what its figure ties to and the difference, to 0.01 PHP."""
 
 from decimal import ROUND_HALF_UP, Decimal

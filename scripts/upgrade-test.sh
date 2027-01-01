@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: LGPL-3.0-only
 # Upgrade and data-migration test for the registers in disposable containers.
 set -uo pipefail
 

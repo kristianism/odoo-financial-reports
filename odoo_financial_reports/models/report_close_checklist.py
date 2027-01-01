@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Period close checklist with per-step evidence and assertion evaluation.
 
 A checklist follows the Finance close-cycle sequence for a monthly or an annual close. Each step carries

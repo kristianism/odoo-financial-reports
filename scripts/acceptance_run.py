@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 # ruff: noqa: F821 - env is injected by odoo shell
 # Acceptance run against the approved production copy (Odoo shell).
 # Configures chart mappings on the copy only, runs every report that can be produced from the copy,

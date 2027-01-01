@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: LGPL-3.0-only
 # Create register fixtures before the module upgrade (run inside the disposable upgrade stack).
 # ruff: noqa: F821 - env is injected by odoo shell
 from odoo import fields

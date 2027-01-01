@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Aging and open items service.
 
 Open receivable and payable items are posted journal items with a non-zero residual on an account of type

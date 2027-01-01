@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Book-to-tax reconciliation, NOLCO register and the indicative tax provision.
 
 The reconciliation prints the annual computation step by step: accounting profit + permanent differences

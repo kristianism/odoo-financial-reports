@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Close certificate: an immutable, reproducible snapshot of the period close.
 
 The certificate references the trial balance hash computed with the same canonical payload as the

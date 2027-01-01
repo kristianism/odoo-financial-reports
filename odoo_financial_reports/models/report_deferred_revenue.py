@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Deferred revenue register: contract liabilities and the revenue they release.
 
 Built on the shared register base. Each contract carries the source invoice/entry, the contract liability

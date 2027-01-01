@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """Native statement definitions: rows, account-type selectors, display signs and computed formulas.
 
 Definitions ship as module data, so a fresh database has the statements without manual configuration.

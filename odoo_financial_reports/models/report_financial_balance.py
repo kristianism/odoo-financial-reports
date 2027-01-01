@@ -1,4 +1,5 @@
 # Part of Odoo Financial Reports. See LICENSE file for full copyright and licensing details.
+# SPDX-License-Identifier: LGPL-3.0-only
 """One balance service for every report.
 
 All figures come from posted (or explicitly draft-inclusive) journal items filtered by company and date at
